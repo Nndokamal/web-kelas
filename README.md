@@ -1,8 +1,7 @@
-# Web-Kelas
-Web Kelas adalah platform yang bertujuan untuk menyediakan informasi tentang kelas kami.
+# Web Kelas
+Web Kelas adalah platform yang bertujuan untuk menyediakan informasi tentang kelas kami. 
 
-## Teknologi yang digunakan diantaranya:
-
+Teknologi yang digunakan diantaranya: 
 - React JS: Membangun antarmuka pengguna yang responsif dan interaktif.
 - MUI: MUI (Material-UI) digunakan untuk mendesain antarmuka dengan komponen Material Design yang indah.
 - Tailwind CSS: Memastikan tampilan dan gaya yang modern dan fleksibel.
@@ -10,17 +9,13 @@ Web Kelas adalah platform yang bertujuan untuk menyediakan informasi tentang kel
 - Firebase: Menyediakan backend yang aman dan efisien untuk pengelolaan data.
 - AOS: Animasi yang menarik untuk meningkatkan tampilan dan nuansa situs.
 
-## Apa yang dapat Anda temukan di web ini:
+Apa yang dapat Anda temukan di web ini:
+- Gallery: Menampilkan gambar-gambar menarik yang terkait dengan kelas kami.
 
-- Gallery Menampilkan gambar-gambar menarik yang terkait dengan kelas kami.
-
-## Project ini dibuat oleh:
-
+Project ini di buat oleh :
 - Farras
 - Nando
 - Rifki
-- Inspirasi desain: ?
+- inspirasi desain : ?
 
-
-
-Kunjungi situs web kami di https: untuk mendapatkan informasi lebih lanjut. Kami sangat menghargai apabila Anda ingin menggunakan proyek ini, harap sertakan kredit kami dalam penggunaan Anda. Terima kasih! 🙏
+Kunjungi situs web kami di https:? untuk mendapatkan informasi lebih lanjut. Kami sangat menghargai apabila Anda ingin menggunakan proyek ini, harap sertakan kredit kami dalam penggunaan Anda. Terima kasih! 🙏
