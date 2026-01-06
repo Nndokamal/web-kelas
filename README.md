@@ -12,7 +12,7 @@ Teknologi yang digunakan diantaranya:
 
 Apa yang dapat Anda temukan di web ini:
 
-⦁  Menampilkan gambar-gambar menarik yang terkait dengan kelas kami.
+⦁ Gallery Menampilkan gambar-gambar menarik yang terkait dengan kelas kami.
 
 Project ini dibuat oleh:
 
