@@ -598,7 +598,7 @@ const prestasiData = Array.from({length:36}, (_,i) => ({
   year: 2023 + (i%2),
 }));
 
-// ── PAGINATION ENGINE ─────────────────────────────
+// ── PAGINATION ENGINE ────────────────────────────
 function buildPagination(containerId, total, perPage, currentPage, onChange) {
   const totalPages = Math.ceil(total / perPage);
   const el = document.getElementById(containerId);
