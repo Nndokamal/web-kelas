@@ -245,7 +245,7 @@
     transition: transform .25s, border-color .25s;
     cursor: default;
   }
-  .member-card:hover { transform: translateY(-4px); border-color: var(--accent2); }
+  .member-card:hover { transform: translateY(-4px) scale(1.05); border-color: var(--accent2); }
   .member-avatar {
     width: 52px; height: 52px; border-radius: 50%;
     margin: 0 auto .75rem;
@@ -338,16 +338,43 @@
   }
   footer strong { color: var(--accent); }
 
-  /* ─── ANIMATIONS ─── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
+  /* ─── MODAL ─── */
+  .modal {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(10,14,26,.9); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transition: .3s;
   }
-  .reveal {
-    opacity: 0; transform: translateY(28px);
-    transition: opacity .7s ease, transform .7s ease;
+  .modal.show { opacity: 1; visibility: visible; }
+  .modal-content {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 3.5rem;
+    max-width: 700px; width: 90%;
+    position: relative;
+    transform: scale(0.9); transition: .3s;
   }
-  .reveal.visible { opacity: 1; transform: none; }
+  .modal.show .modal-content { transform: scale(1); }
+  .modal-close {
+    position: absolute; top: 1rem; left: 1rem;
+    background: var(--deep); border: 1px solid var(--border);
+    border-radius: 50%; width: 55px; height: 55px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--text);
+    font-size: 1.7rem; transition: .2s;
+  }
+  .modal-close:hover { background: var(--accent); border-color: var(--accent); color: var(--navy); }
+  .modal-member-card {
+    text-align: center;
+  }
+  .modal-member-avatar {
+    width: 200px; height: 200px; border-radius: 50%;
+    margin: 0 auto 2rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 3.5rem;
+    color: var(--white);
+  }
+  .modal-member-name { font-size: 2.2rem; font-weight: 700; color: var(--white); margin-bottom: .5rem; }
+  .modal-member-num { font-size: 1.4rem; color: var(--muted); }
 
   /* ─── MOBILE ─── */
   @media (max-width: 900px) {
@@ -561,6 +588,14 @@
   <p>Dibuat dengan ❤️ oleh <strong>XII TKJ 2</strong> — Raih Mimpi, Ukir Prestasi!</p>
 </footer>
 
+<!-- MODAL -->
+<div class="modal" id="memberModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">&lt;</button>
+    <div class="modal-member-card" id="modalMemberCard"></div>
+  </div>
+</div>
+
 <script>
 // ── DATA ──────────────────────────────────────────
 const avatarColors = [
@@ -569,20 +604,83 @@ const avatarColors = [
   ['#60a5fa','#1d4ed8'],['#a78bfa','#6d28d9'],['#f97316','#c2410c'],
 ];
 
-const anggotaData = Array.from({length:36}, (_,i) => ({
-  id: i+1,
-  name: `Siswa ${i+1}`,
-  gender: i < 26 ? 'L' : 'P',
-  initial: `S${i+1}`,
-  color: avatarColors[i % avatarColors.length],
-}));
+const anggotaData = [
+  { id: 1, name: 'udin petot', gender: 'L', initial: '📷', photo: './students/1.png', color: avatarColors[0] },
+  { id: 2, name: '', gender: 'L', initial: '📷', photo: null, color: avatarColors[1] },
+  { id: 3, name: '', gender: 'L', initial: '📷', photo: null, color: avatarColors[2] },
+  { id: 4, name: '', gender: 'L', initial: '📷', photo: null, color: avatarColors[3] },
+  { id: 5, name: '', gender: 'L', initial: '📷', photo: null, color: avatarColors[4] },
+  { id: 6, name: '', gender: 'L', initial: '📷', photo: null, color: avatarColors[5] },
+  { id: 7, name: '', gender: 'L', initial: '📷', color: avatarColors[6], photo: null },
+  { id: 8, name: '', gender: 'L', initial: '📷', color: avatarColors[7], photo: null },
+  { id: 9, name: '', gender: 'L', initial: '📷', color: avatarColors[8], photo: null },
+  { id: 10, name: '', gender: 'L', initial: '📷', color: avatarColors[0], photo: null },
+  { id: 11, name: '', gender: 'L', initial: '📷', color: avatarColors[1], photo: null },
+  { id: 12, name: '', gender: 'L', initial: '📷', color: avatarColors[2], photo: null },
+  { id: 13, name: '', gender: 'L', initial: '📷', color: avatarColors[3], photo: null },
+  { id: 14, name: '', gender: 'L', initial: '📷', color: avatarColors[4], photo: null },
+  { id: 15, name: '', gender: 'L', initial: '📷', color: avatarColors[5], photo: null },
+  { id: 16, name: '', gender: 'L', initial: '📷', color: avatarColors[6], photo: null },
+  { id: 17, name: '', gender: 'L', initial: '📷', color: avatarColors[7], photo: null },
+  { id: 18, name: '', gender: 'L', initial: '📷', color: avatarColors[8], photo: null },
+  { id: 19, name: '', gender: 'L', initial: '📷', color: avatarColors[0], photo: null },
+  { id: 20, name: '', gender: 'L', initial: '📷', color: avatarColors[1], photo: null },
+  { id: 21, name: '', gender: 'L', initial: '📷', color: avatarColors[2], photo: null },
+  { id: 22, name: '', gender: 'L', initial: '📷', color: avatarColors[3], photo: null },
+  { id: 23, name: '', gender: 'L', initial: '📷', color: avatarColors[4], photo: null },
+  { id: 24, name: '', gender: 'L', initial: '📷', color: avatarColors[5], photo: null },
+  { id: 25, name: '', gender: 'L', initial: '📷', color: avatarColors[6], photo: null },
+  { id: 26, name: '', gender: 'L', initial: '📷', color: avatarColors[7], photo: null },
+  { id: 27, name: '', gender: 'P', initial: '📷', color: avatarColors[8], photo: null },
+  { id: 28, name: '', gender: 'P', initial: '📷', color: avatarColors[0], photo: null },
+  { id: 29, name: '', gender: 'P', initial: '📷', color: avatarColors[1], photo: null },
+  { id: 30, name: '', gender: 'P', initial: '📷', color: avatarColors[2], photo: null },
+  { id: 31, name: '', gender: 'P', initial: '📷', color: avatarColors[3], photo: null },
+  { id: 32, name: '', gender: 'P', initial: '📷', color: avatarColors[4], photo: null },
+  { id: 33, name: '', gender: 'P', initial: '📷', color: avatarColors[5], photo: null },
+  { id: 34, name: '', gender: 'P', initial: '📷', color: avatarColors[6], photo: null },
+  { id: 35, name: '', gender: 'P', initial: '📷', color: avatarColors[7], photo: null },
+  { id: 36, name: '', gender: 'P', initial: '📷', color: avatarColors[8], photo: null },
+];
 
-const galeriData = Array.from({length:36}, (_,i) => ({
-  id: i+1,
-  label: `Foto ${i+1}`,
-  emoji: ['📚','🎉','🏆','🎓','💻','🌟','🤝','📸','🎯','🎨'][i%10],
-  bg: `hsl(${(i*37)%360},30%,18%)`,
-}));
+const galeriData = [
+  { id: 1, label: '', emoji: '📷', bg: 'hsl(0,30%,18%)', image: null },
+  { id: 2, label: '', emoji: '📷', bg: 'hsl(37,30%,18%)', image: null },
+  { id: 3, label: '', emoji: '📷', bg: 'hsl(74,30%,18%)', image: null },
+  { id: 4, label: '', emoji: '📷', bg: 'hsl(111,30%,18%)', image: null },
+  { id: 5, label: '', emoji: '📷', bg: 'hsl(148,30%,18%)', image: null },
+  { id: 6, label: '', emoji: '📷', bg: 'hsl(185,30%,18%)', image: null },
+  { id: 7, label: '', emoji: '📷', bg: 'hsl(222,30%,18%)', image: null },
+  { id: 8, label: '', emoji: '📷', bg: 'hsl(259,30%,18%)', image: null },
+  { id: 9, label: '', emoji: '📷', bg: 'hsl(296,30%,18%)', image: null },
+  { id: 10, label: '', emoji: '📷', bg: 'hsl(333,30%,18%)', image: null },
+  { id: 11, label: '', emoji: '📷', bg: 'hsl(0,30%,18%)', image: null },
+  { id: 12, label: '', emoji: '📷', bg: 'hsl(37,30%,18%)', image: null },
+  { id: 13, label: '', emoji: '📷', bg: 'hsl(74,30%,18%)', image: null },
+  { id: 14, label: '', emoji: '📷', bg: 'hsl(111,30%,18%)', image: null },
+  { id: 15, label: '', emoji: '📷', bg: 'hsl(148,30%,18%)', image: null },
+  { id: 16, label: '', emoji: '📷', bg: 'hsl(185,30%,18%)', image: null },
+  { id: 17, label: '', emoji: '📷', bg: 'hsl(222,30%,18%)', image: null },
+  { id: 18, label: '', emoji: '📷', bg: 'hsl(259,30%,18%)', image: null },
+  { id: 19, label: '', emoji: '📷', bg: 'hsl(296,30%,18%)', image: null },
+  { id: 20, label: '', emoji: '📷', bg: 'hsl(333,30%,18%)', image: null },
+  { id: 21, label: '', emoji: '📷', bg: 'hsl(0,30%,18%)', image: null },
+  { id: 22, label: '', emoji: '📷', bg: 'hsl(37,30%,18%)', image: null },
+  { id: 23, label: '', emoji: '📷', bg: 'hsl(74,30%,18%)', image: null },
+  { id: 24, label: '', emoji: '📷', bg: 'hsl(111,30%,18%)', image: null },
+  { id: 25, label: '', emoji: '📷', bg: 'hsl(148,30%,18%)', image: null },
+  { id: 26, label: '', emoji: '📷', bg: 'hsl(185,30%,18%)', image: null },
+  { id: 27, label: '', emoji: '📷', bg: 'hsl(222,30%,18%)', image: null },
+  { id: 28, label: '', emoji: '📷', bg: 'hsl(259,30%,18%)', image: null },
+  { id: 29, label: '', emoji: '📷', bg: 'hsl(296,30%,18%)', image: null },
+  { id: 30, label: '', emoji: '📷', bg: 'hsl(333,30%,18%)', image: null },
+  { id: 31, label: '', emoji: '📷', bg: 'hsl(0,30%,18%)', image: null },
+  { id: 32, label: '', emoji: '📷', bg: 'hsl(37,30%,18%)', image: null },
+  { id: 33, label: '', emoji: '📷', bg: 'hsl(74,30%,18%)', image: null },
+  { id: 34, label: '', emoji: '📷', bg: 'hsl(111,30%,18%)', image: null },
+  { id: 35, label: '', emoji: '📷', bg: 'hsl(148,30%,18%)', image: null },
+  { id: 36, label: '', emoji: '📷', bg: 'hsl(185,30%,18%)', image: null },
+];
 
 const badgeTypes = [
   {cls:'badge-gold', label:'🏆 Juara'},
@@ -634,10 +732,11 @@ function renderAnggota(page){
   const grid = document.getElementById('anggotaGrid');
   const slice = anggotaData.slice((page-1)*ANGGOTA_PER, page*ANGGOTA_PER);
   grid.innerHTML = slice.map(s => `
-    <div class="member-card">
-      <div class="member-avatar" style="background:linear-gradient(135deg,${s.color[0]},${s.color[1]})">${s.initial}</div>
-      <div class="member-name">${s.name}</div>
+    <div class="member-card" onclick="openModal(${s.id})">
+      <div class="member-avatar" style="background:linear-gradient(135deg,${s.color[0]},${s.color[1]})">${s.photo ? `<img src="${s.photo}" alt="${s.name || 'Siswa'}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">` : (s.initial || '?')}</div>
+      <div class="member-name">${s.name || 'Nama Siswa'}</div>
       <div class="member-num">${s.gender === 'L' ? '👦' : '👧'} No. ${s.id}</div>
+      ${!s.photo && !s.name ? '<div style="font-size:0.6rem;color:var(--muted);margin-top:0.2rem;">Tambah Data</div>' : ''}
     </div>
   `).join('');
   buildPagination('anggotaPagination', anggotaData.length, ANGGOTA_PER, page, renderAnggota);
@@ -653,12 +752,15 @@ function renderGaleri(page){
   const slice = galeriData.slice((page-1)*GALERI_PER, page*GALERI_PER);
   grid.innerHTML = slice.map(g => `
     <div class="galeri-item" style="background:${g.bg}">
-      <div class="galeri-placeholder">
-        <span style="font-size:2.4rem">${g.emoji}</span>
-        <span>${g.label}</span>
-      </div>
+      ${g.image ? `<img src="${g.image}" alt="${g.label || 'Foto'}" style="width:100%;height:100%;object-fit:cover;">` : `
+        <div class="galeri-placeholder">
+          <span style="font-size:2.4rem">${g.emoji}</span>
+          <span>${g.label || 'Judul Foto'}</span>
+          <span style="font-size:0.7rem;margin-top:0.3rem;">Tambah Gambar</span>
+        </div>
+      `}
       <div class="galeri-overlay">
-        <span class="galeri-caption">${g.label} — XII TKJ 2</span>
+        <span class="galeri-caption">${g.label || 'Foto'} — XII TKJ 2</span>
       </div>
     </div>
   `).join('');
@@ -703,6 +805,31 @@ function toggleMenu(){
 // ── SMOOTH CLOSE ON LINK CLICK ─────────────────────
 document.querySelectorAll('.nav-links a').forEach(a => {
   a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+// ── MODAL FUNCTIONS ────────────────────────────────
+function openModal(id) {
+  const member = anggotaData.find(s => s.id === id);
+  if (!member) return;
+  const modal = document.getElementById('memberModal');
+  const modalCard = document.getElementById('modalMemberCard');
+  modalCard.innerHTML = `
+    <div class="modal-member-avatar" style="background:linear-gradient(135deg,${member.color[0]},${member.color[1]})">
+      ${member.photo ? `<img src="${member.photo}" alt="${member.name || 'Siswa'}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">` : (member.initial || '?')}
+    </div>
+    <div class="modal-member-name">${member.name || 'Nama Siswa'}</div>
+    <div class="modal-member-num">${member.gender === 'L' ? '👦' : '👧'} No. ${member.id}</div>
+  `;
+  modal.classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('memberModal').classList.remove('show');
+}
+
+// ── CLOSE MODAL ON ESC ─────────────────────────────
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
 });
 </script>
 </body>
