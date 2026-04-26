@@ -458,6 +458,9 @@
     .stats { gap: 1.5rem; }
   }
   @media (max-width: 540px) {
+    #tentang {
+        height: 120vh;
+    }
     .anggota-grid { grid-template-columns: repeat(2, 1fr); }
     .galeri-grid { grid-template-columns: 1fr; }
     .prestasi-grid { grid-template-columns: 1fr; }
