@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LASTTTERO - XII TKJ 2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { darkBg: '#0f172a', accentBlue: '#3b82f6' },
+                    animation: { 'float': 'floating 3s ease-in-out infinite' },
+                    keyframes: { floating: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } } }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Nav Link Effect */
+        .nav-link { position: relative; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; transition: all 0.3s ease; }
+        .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: #3b82f6; transition: width 0.3s; box-shadow: 0 0 10px #3b82f6; }
+        .nav-link:hover { color: #3b82f6; text-shadow: 0 0 10px rgba(59, 130, 246, 0.8); }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Brand Glow Effect */
+        .brand-glow { 
+            transition: all 0.4s ease-in-out; 
+            color: white; 
+            text-shadow: 0 0 0px transparent;
+            cursor: pointer;
+        }
+        .brand-glow:hover { 
+            color: #3b82f6 !important;
+            text-shadow: 0 0 15px rgba(59, 130, 246, 1), 0 0 30px rgba(59, 130, 246, 0.6); 
+        }
+
+        /* UI Elements */
+        .bubble-triangle { width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 15px solid #334155; position: absolute; bottom: -15px; left: 35px; }
+        .title-underline { width: 60px; height: 4px; background-color: #3b82f6; margin: 0 auto 40px auto; border-radius: 99px; }
+        .line-v { width: 2px; background: #00ccff; margin: 0 auto; }
+        .line-h { height: 2px; background: #00ccff; }
+        .hero-bg { background-size: cover; background-position: center; background-attachment: fixed; }
+        
+        /* Social Media Cards */
+        .sosmed-card { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; position: relative; }
+        .sosmed-card:hover { transform: translateY(-10px); }
+        .sosmed-card img { filter: brightness(0.4); transition: all 0.5s ease; }
+        .sosmed-card:hover img { filter: brightness(0.5) scale(1.05); }
+        /* Efek Glow & Shadow pada Garis Struktur */
+
+/* Animasi opsional agar garis berkedip pelan */
+.line-v, .line-h {
+    animation: lineGlow 3s infinite alternate;
+}
+
+@keyframes lineGlow {
+    from {
+        filter: brightness(1) drop-shadow(0 0 2px #00ccff);
+    }
+    to {
+        filter: brightness(1.5) drop-shadow(0 0 8px #00ccff);
+    }
+}
+
+/* Warna saat menu aktif (Scroll Spy) */
+.nav-link.active {
+    color: #3b82f6 !important;
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+}
+
+.nav-link.active::after {
+    width: 100% !important;
+}
+    </style>
+</head>
+<body class="bg-darkBg text-white font-sans overflow-x-hidden" x-data="mainData">
+    <body class="..." x-data="mainData" @scroll.window="updateActiveSection">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-50 bg-[#0f172a]/95 backdrop-blur-md py-4 border-b border-white/5">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-blue-600 p-2 rounded-xl shadow-[0_0_15px_rgba(59,130,246,0.3)]">
+                    <i class="fas fa-laptop-code text-white text-xl"></i>
+                </div>
+                <h1 class="text-4xl font-bold tracking-tighter brand-glow uppercase">LASTT<span class="text-accentBlue">TERO</span></h1>
+            </div>
+            <!-- Font navbar diperbesar sedikit -->
+            <div class="hidden md:flex space-x-8 text-[16px]">
+    <a href="#home" class="nav-link" :class="activeSection === 'home' ? 'active' : ''">Home</a>
+    <a href="#tentang" class="nav-link" :class="activeSection === 'tentang' ? 'active' : ''">Tentang</a>
+    <a href="#media" class="nav-link" :class="activeSection === 'media' ? 'active' : ''">Media</a>
+    <a href="#struktur" class="nav-link" :class="activeSection === 'struktur' ? 'active' : ''">Struktur</a>
+    <a href="#anggota" class="nav-link" :class="activeSection === 'anggota' ? 'active' : ''">Anggota</a>
+    <a href="#gallery" class="nav-link" :class="activeSection === 'gallery' ? 'active' : ''">Gallery</a>
+    <a href="#prestasi" class="nav-link" :class="activeSection === 'prestasi' ? 'active' : ''">Prestasi</a>
+</div>
+        </div>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home" class="hero-bg h-screen flex flex-col items-center justify-center text-center px-4" 
+        :style="'background-image: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.8)), url(' + config.bgHome + ')'">
+        <div class="animate-float bg-indigo-950/40 border border-indigo-500/30 px-10 py-3 rounded-full text-blue-400 font-bold uppercase tracking-[0.3em] text-[12px] mb-10 backdrop-blur-sm">
+            Official Website
+        </div>
+        <h1 class="text-6xl md:text-9xl font-black mb-4 uppercase tracking-tighter">
+            WELCOME TO <br class="md:hidden"> <span class="text-accentBlue">XII TKJ 2</span>
+        </h1>
+        <p class="text-lg md:text-xl text-gray-400 font-medium tracking-wide">"Jadikan setiap hari sebuah petualangan. Raih impian, ukir prestasi!"</p>
+    </section>
+
+    <!-- TENTANG SECTION -->
+    <section id="tentang" class="pt-32 pb-0 bg-darkBg text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-3 uppercase tracking-wider text-accentBlue">Tentang XII TKJ 2</h2>
+            <div class="title-underline"></div>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-lg italic leading-relaxed text-sm md:text-base">
+                Selamat datang di XII TKJ 2 — Kelas yang penuh keberanian dan harapan. Mari ciptakan cerita terbaik kita, hari ini dan seterusnya! 🌟👟
+            </p>
+        </div>
+        <div class="relative py-24 mt-10 shadow-inner overflow-hidden bg-blue-900">
+            <div class="absolute inset-0 opacity-40 bg-center bg-cover" :style="'background-image: url(' + config.bgStats + ')'"></div>
+            <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10">
+                <div class="flex flex-col items-center"><span class="text-7xl font-black mb-2" x-text="config.totalSiswa"></span><span class="uppercase tracking-widest font-bold opacity-80">Students</span></div>
+                <div class="flex flex-col items-center"><span class="text-7xl font-black mb-2" x-text="config.totalCowok"></span><span class="uppercase tracking-widest font-bold opacity-80">Boys</span></div>
+                <div class="flex flex-col items-center"><span class="text-7xl font-black mb-2" x-text="config.totalCewek"></span><span class="uppercase tracking-widest font-bold opacity-80">Girls</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEDIA SOSIAL SECTION (New Layout) -->
+    <section id="media" class="py-32 bg-darkBg text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-3 uppercase tracking-wider text-accentBlue">Media Sosial</h2>
+            <div class="title-underline"></div>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-lg italic leading-relaxed text-sm md:text-base">
+                Selamat datang di XII TKJ 2 — Kelas yang penuh keberanian dan harapan. Mari ciptakan cerita terbaik kita, hari ini dan seterusnya! 🌟👟
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Instagram Card -->
+                <a :href="config.sosmed.instagram" target="_blank" class="sosmed-card group relative block h-72 rounded-[32px] border border-white/10 shadow-2xl overflow-hidden">
+                    <img :src="config.sosmed.igCardBg" class="absolute inset-0 h-full w-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                    <div class="absolute inset-0 flex items-center px-8">
+                        <div class="flex items-center space-x-6">
+                            <div class="w-20 h-20 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-500">
+                                <i class="fab fa-instagram text-4xl text-white"></i>
+                            </div>
+                            <div class="text-left text-white">
+                                <h3 class="text-2xl md:text-3xl font-black leading-tight uppercase tracking-tighter">Class<br>Instagram</h3>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Spotify Card -->
+                <a :href="config.sosmed.spotify" target="_blank" class="sosmed-card group relative block h-72 rounded-[32px] border border-white/10 shadow-2xl overflow-hidden">
+                    <img :src="config.sosmed.spotifyCardBg" class="absolute inset-0 h-full w-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                    <div class="absolute inset-0 flex items-center px-8">
+                        <div class="flex items-center space-x-6">
+                            <div class="w-20 h-20 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-500">
+                                <i class="fab fa-spotify text-4xl text-white"></i>
+                            </div>
+                            <div class="text-left text-white">
+                                <h3 class="text-2xl md:text-3xl font-black leading-tight uppercase tracking-tighter">Spotify</h3>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- TikTok Card -->
+                <a :href="config.sosmed.tiktok" target="_blank" class="sosmed-card group relative block h-72 rounded-[32px] border border-white/10 shadow-2xl overflow-hidden">
+                    <img :src="config.sosmed.tiktokCardBg" class="absolute inset-0 h-full w-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                    <div class="absolute inset-0 flex items-center px-8">
+                        <div class="flex items-center space-x-6">
+                            <div class="w-20 h-20 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-500">
+                                <i class="fab fa-tiktok text-4xl text-white"></i>
+                            </div>
+                            <div class="text-left text-white">
+                                <h3 class="text-2xl md:text-3xl font-black leading-tight uppercase tracking-tighter">Tik Tok</h3>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+ <!-- STRUKTUR KELAS (SHADOW GLOW) -->
+    <section id="struktur" class="py-32 bg-slate-900/30">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-3 uppercase tracking-wider">Struktur Kelas</h2>
+            <div class="title-underline"></div>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-indigo-950/80 p-6 rounded-2xl w-64 mx-auto border border-indigo-400/50 shadow-[0_0_30px_rgba(129,140,248,0.4)] hover:scale-105 transition duration-300">
+                    <p class="text-[10px] font-bold uppercase mb-1 text-blue-300">Wali Kelas</p>
+                    <h4 class="text-xl font-bold italic">Nina Fauziah</h4>
+                </div>
+                <div class="line-v h-12"></div>
+                <div class="line-h w-1/2 mx-auto"></div>
+                <div class="flex justify-around"><div class="line-v h-12"></div><div class="line-v h-12"></div></div>
+                <div class="flex justify-around -mt-1">
+                    <div class="bg-cyan-900/80 p-5 rounded-xl w-60 border border-cyan-400/50 shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:scale-105 transition">
+                        <p class="text-[10px] font-bold uppercase mb-1 text-cyan-300 tracking-widest">Ketua Kelas</p>
+                        <h4 class="font-bold">Rizki Hadiwijaya</h4>
+                    </div>
+                    <div class="bg-cyan-900/80 p-5 rounded-xl w-60 border border-cyan-400/50 shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:scale-105 transition">
+                        <p class="text-[10px] font-bold uppercase mb-1 text-cyan-300 tracking-widest">Wakil Ketua</p>
+                        <h4 class="font-bold">Siti Lutfiana Ulfa</h4>
+                    </div>
+                </div>
+                <div class="line-v h-12"></div>
+                <div class="line-h w-3/4 mx-auto"></div>
+                <div class="flex justify-between px-[12%]"><div class="line-v h-10"></div><div class="line-v h-10"></div><div class="line-v h-10"></div><div class="line-v h-10"></div></div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="bg-emerald-900/60 p-5 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-emerald-300">Bendahara 1</p><p class="text-sm font-bold">Alisa Putri R.</p></div>
+                    <div class="bg-emerald-900/60 p-5 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-emerald-300">Bendahara 2</p><p class="text-sm font-bold">Suci Atika R.</p></div>
+                    <div class="bg-rose-950/60 p-5 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-rose-300">Sekretaris 1</p><p class="text-sm font-bold">Elisa Dwi M.</p></div>
+                    <div class="bg-rose-950/60 p-5 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-rose-300">Sekretaris 2</p><p class="text-sm font-bold">Septia Ramadani</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANGGOTA KELAS -->
+    <section id="anggota" class="py-32" x-data="pagination(dataAnggota, 6)">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-3 uppercase tracking-wider">Anggota Kelas</h2>
+            <div class="title-underline"></div>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-lg italic leading-relaxed text-sm md:text-base">
+                Selamat datang di XII TKJ 2 — Kelas yang penuh keberanian dan harapan. Mari ciptakan cerita terbaik kita, hari ini dan seterusnya! 🌟👟
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <template x-for="item in pagedData" :key="item.id">
+                    <div class="flex flex-col items-start">
+                        <div class="w-full min-h-[160px] bg-slate-700 p-8 rounded-3xl relative mb-8 flex items-center justify-center italic text-gray-300 text-sm leading-relaxed border border-white/5 shadow-xl">
+                            <span x-text="item.quote"></span>
+                            <div class="bubble-triangle"></div>
+                        </div>
+                        <div class="flex items-center space-x-5 ml-4">
+                            <div class="w-16 h-16 bg-slate-500 rounded-full border-4 border-white/10 shadow-lg overflow-hidden">
+                                <img :src="item.foto" class="w-full h-full object-cover" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Felix'">
+                            </div>
+                            <div class="text-left text-white">
+                                <p class="font-bold text-lg tracking-tight" x-text="item.nama"></p>
+                                <p class="text-accentBlue text-xs font-bold uppercase tracking-widest" x-text="item.username"></p>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <!-- Pagination Controls -->
+            <div class="mt-20 flex justify-center items-center space-x-3">
+                <button @click="prevPage()" class="px-6 py-2 bg-white text-darkBg font-bold rounded-lg hover:bg-blue-600 hover:text-white transition">Prev</button>
+                <template x-for="p in totalPages" :key="p">
+                    <button @click="page = p" 
+                            class="w-10 h-10 font-bold rounded-lg transition" 
+                            :class="page === p ? 'bg-blue-600 text-white shadow-[0_0_15px_rgba(59,130,246,0.6)]' : 'bg-white text-darkBg'" 
+                            x-text="p"></button>
+                </template>
+                <button @click="nextPage()" class="px-6 py-2 bg-white text-darkBg font-bold rounded-lg hover:bg-blue-600 hover:text-white transition">Next</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="py-32 bg-slate-900/30" x-data="pagination(dataGallery, 6)">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-3 uppercase tracking-wider">Gallery</h2>
+            <div class="title-underline"></div>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-lg italic leading-relaxed text-sm md:text-base">
+                Selamat datang di XII TKJ 2 — Kelas yang penuh keberanian dan harapan. Mari ciptakan cerita terbaik kita, hari ini dan seterusnya! 🌟👟
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <template x-for="(img, index) in pagedData" :key="index">
+                    <div class="aspect-video bg-slate-800 rounded-2xl overflow-hidden border border-white/5 shadow-lg group">
+                        <img :src="img" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition duration-500">
+                    </div>
+                </template>
+            </div>
+            <div class="mt-20 flex justify-center items-center space-x-3">
+                <button @click="prevPage()" class="px-6 py-2 bg-white text-darkBg font-bold rounded-lg hover:bg-blue-600 hover:text-white transition">Prev</button>
+                <template x-for="p in totalPages" :key="p">
+                    <button @click="page = p" class="w-10 h-10 font-bold rounded-lg" :class="page === p ? 'bg-blue-600 text-white shadow-[0_0_15px_rgba(59,130,246,0.6)]' : 'bg-white text-darkBg'" x-text="p"></button>
+                </template>
+                <button @click="nextPage()" class="px-6 py-2 bg-white text-darkBg font-bold rounded-lg hover:bg-blue-600 hover:text-white transition">Next</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRESTASI SECTION -->
+    <section id="prestasi" class="py-32" x-data="pagination(dataPrestasi, 3)">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-3 uppercase tracking-wider">Prestasi</h2>
+            <div class="title-underline"></div>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-lg italic leading-relaxed text-sm md:text-base">
+                Selamat datang di XII TKJ 2 — Kelas yang penuh keberanian dan harapan. Mari ciptakan cerita terbaik kita, hari ini dan seterusnya! 🌟👟
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-left">
+                <template x-for="item in pagedData" :key="item.judul">
+                    <div class="bg-slate-800/50 p-6 rounded-3xl border border-white/5 shadow-xl hover:border-accentBlue/40 transition">
+                        <div class="aspect-video bg-slate-700 rounded-2xl mb-6 overflow-hidden">
+                            <img :src="item.foto" class="w-full h-full object-cover opacity-60">
+                        </div>
+                        <h4 class="text-accentBlue font-bold text-xl mb-2 uppercase" x-text="item.judul"></h4>
+                        <p class="text-sm text-gray-400 italic leading-relaxed" x-text="item.deskripsi"></p>
+                    </div>
+                </template>
+            </div>
+            <div class="mt-20 flex justify-center items-center space-x-3">
+                <button @click="prevPage()" class="px-6 py-2 bg-white text-darkBg font-bold rounded-lg hover:bg-blue-600 hover:text-white transition">Prev</button>
+                <template x-for="p in totalPages" :key="p">
+                    <button @click="page = p" class="w-10 h-10 font-bold rounded-lg" :class="page === p ? 'bg-blue-600 text-white shadow-[0_0_15px_rgba(59,130,246,0.6)]' : 'bg-white text-darkBg'" x-text="p"></button>
+                </template>
+                <button @click="nextPage()" class="px-6 py-2 bg-white text-darkBg font-bold rounded-lg hover:bg-blue-600 hover:text-white transition">Next</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black pt-28 pb-12 border-t border-white/5">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-16">
+            
+            <!-- Column 1: Brand & Social -->
+            <div>
+                <h2 class="text-4xl font-black mb-8 brand-glow uppercase tracking-tighter">LASTT<span class="text-accentBlue">TERO</span></h2>
+                <p class="text-sm text-gray-500 italic leading-relaxed mb-10">"Di SMK kita belajar lebih dari keterampilan — kita belajar tentang hidup."</p>
+                <div class="flex space-x-5 text-xl">
+                    <a :href="config.sosmed.instagram" target="_blank" class="hover:text-accentBlue transition"><i class="fab fa-instagram"></i></a>
+                    <a :href="config.sosmed.spotify" target="_blank" class="hover:text-accentBlue transition"><i class="fab fa-spotify"></i></a>
+                    <a :href="config.sosmed.tiktok" target="_blank" class="hover:text-accentBlue transition"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <!-- Column 2: Quick Link -->
+            <div>
+                <h3 class="font-bold text-xl mb-8 border-b-2 border-accentBlue/40 pb-2 w-fit uppercase tracking-wider">Quick Link</h3>
+                <ul class="text-gray-500 space-y-4 text-sm font-semibold italic">
+                    <li><a href="#home" class="hover:text-white transition">Home Page</a></li>
+                    <li><a href="#tentang" class="hover:text-white transition">About XII TKJ 2</a></li>
+                    <li><a href="#media" class="hover:text-white transition">Media Sosial</a></li>
+                    <li><a href="#struktur" class="hover:text-white transition">Class Structure</a></li>
+                    <li><a href="#anggota" class="hover:text-white transition">Class Members</a></li>
+                    <li><a href="#gallery" class="hover:text-white transition">Gallery Collection</a></li>
+                    <li><a href="#prestasi" class="hover:text-white transition">Achievements</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Address -->
+            <div>
+                <h3 class="font-bold text-xl mb-8 border-b-2 border-accentBlue/40 pb-2 w-fit uppercase tracking-wider">Address</h3>
+                <p class="text-gray-500 text-sm leading-relaxed font-semibold italic" x-text="config.alamatFull"></p>
+            </div>
+
+            <!-- Column 4: Created By -->
+            <div>
+                <h3 class="font-bold text-xl mb-8 border-b-2 border-accentBlue/40 pb-2 w-fit uppercase tracking-wider">Created By</h3>
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-4 group cursor-pointer">
+                        <div class="w-12 h-12 bg-blue-900/20 border border-blue-500/30 text-accentBlue flex items-center justify-center rounded-2xl font-bold group-hover:bg-accentBlue group-hover:text-white group-hover:shadow-[0_0_20px_rgba(59,130,246,0.8)] transition-all duration-300">N</div>
+                        <div><p class="text-sm font-bold">Nando Fadlikal</p><p class="text-[10px] text-gray-600 font-bold uppercase tracking-widest">Lead Developer</p></div>
+                    </div>
+                    <div class="flex items-center space-x-4 group cursor-pointer">
+                        <div class="w-12 h-12 bg-blue-900/20 border border-blue-500/30 text-accentBlue flex items-center justify-center rounded-2xl font-bold group-hover:bg-accentBlue group-hover:text-white group-hover:shadow-[0_0_20px_rgba(59,130,246,0.8)] transition-all duration-300">A</div>
+                        <div><p class="text-sm font-bold">Ahmad Syahrul</p><p class="text-[10px] text-gray-600 font-bold uppercase tracking-widest">UI/UX Designer</p></div>
+                    </div>
+                    <div class="flex items-center space-x-4 group cursor-pointer">
+                        <div class="w-12 h-12 bg-blue-900/20 border border-blue-500/30 text-accentBlue flex items-center justify-center rounded-2xl font-bold group-hover:bg-accentBlue group-hover:text-white group-hover:shadow-[0_0_20px_rgba(59,130,246,0.8)] transition-all duration-300">B</div>
+                        <div><p class="text-sm font-bold">Bagas Pratama</p><p class="text-[10px] text-gray-600 font-bold uppercase tracking-widest">Lead Developer</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-24 pt-12 border-t border-white/5 text-[10px] text-gray-600 font-bold uppercase tracking-[0.4em]">
+            © 2026 <span class="brand-glow">LASTTTERO OFFICIAL</span> . BUILT WITH <span class="text-rose-500">❤️</span> FOR XII TKJ 2
+        </div>
+    </footer>
+
+    <!-- ALPINE JS DATA -->
+   <script>
+    document.addEventListener('alpine:init', () => {
+        Alpine.data('mainData', () => ({
+            // ==========================================
+            // TAMBAHAN KODE TERBARU UNTUK SCROLL SPY
+            // ==========================================
+            activeSection: 'home',
+            updateActiveSection() {
+                const sections = ['home', 'tentang', 'media', 'struktur', 'anggota', 'gallery', 'prestasi'];
+                const scrollPos = window.pageYOffset + 200; // Angka 200 adalah sensitivitas deteksi
+
+                sections.forEach(section => {
+                    const el = document.getElementById(section);
+                    if (el && scrollPos >= el.offsetTop && scrollPos < (el.offsetTop + el.offsetHeight)) {
+                        this.activeSection = section;
+                    }
+                });
+            },
+            // ==========================================
+
+            config: {
+                // 1. INPUT FOTO BACKGROUND (HOME & TENTANG)
+                bgHome: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4',
+                bgStats: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f',
+                
+                // 2. DATA STRUKTUR
+                totalSiswa: 36, totalCowok: 26, totalCewek: 10,
+                waliKelas: "Nina Fauziah", ketua: "Rizki Hadiwijaya", wakil: "Siti Lutfiana Ulfa",
+                bendahara1: "Alisa Putri R.", bendahara2: "Suci Atika R.", sekretaris1: "Elisa Dwi M.", sekretaris2: "Septia Ramadani",
+                alamatFull: "Jl. K. S. Tubun No.3, RT.01/RW.02, Demaan, Kec. Jepara, Kabupaten Jepara",
+                
+                // 3. SOSIAL MEDIA (Link & Background Card)
+                sosmed: { 
+                    instagram: "https://instagram.com/tkj2", 
+                    spotify: "https://spotify.com", 
+                    tiktok: "https://tiktok.com",
+                    igCardBg: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=1974",
+                    spotifyCardBg: "https://images.unsplash.com/photo-1614680376593-902f74cf0d41?q=80&w=1974",
+                    tiktokCardBg: "https://images.unsplash.com/photo-1596558450268-9c27524baaf7?q=80&w=2070"
+                }
+            },
+
+            // 4. DATA ANGGOTA (36 Slot)
+            dataAnggota: [
+                { id: 1, nama: "Nando Fadlikal", username: "@nandofad", quote: "Teruslah belajar sampai laptopmu error.", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=Nando" },
+                { id: 2, nama: "Ahmad Syahrul", username: "@syahrul", quote: "Coding adalah seni dalam mengetik.", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=Syahrul" },
+                { id: 3, nama: "Bagas Pratama", username: "@bagas", quote: "Stay humble, stay hungry.", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=Bagas" },
+                { id: 4, nama: "Nama Siswa 4", username: "@user4", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=4" },
+                { id: 5, nama: "Nama Siswa 5", username: "@user5", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=5" },
+                { id: 6, nama: "Nama Siswa 6", username: "@user6", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=6" },
+                { id: 7, nama: "Nama Siswa 7", username: "@user7", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=7" },
+                { id: 8, nama: "Nama Siswa 8", username: "@user8", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=8" },
+                { id: 9, nama: "Nama Siswa 9", username: "@user9", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=9" },
+                { id: 10, nama: "Nama Siswa 10", username: "@user10", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=10" },
+                { id: 11, nama: "Nama Siswa 11", username: "@user11", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=11" },
+                { id: 12, nama: "Nama Siswa 12", username: "@user12", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=12" },
+                { id: 13, nama: "Nama Siswa 13", username: "@user13", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=13" },
+                { id: 14, nama: "Nama Siswa 14", username: "@user14", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=14" },
+                { id: 15, nama: "Nama Siswa 15", username: "@user15", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=15" },
+                { id: 16, nama: "Nama Siswa 16", username: "@user16", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=16" },
+                { id: 17, nama: "Nama Siswa 17", username: "@user17", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=17" },
+                { id: 18, nama: "Nama Siswa 18", username: "@user18", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=18" },
+                { id: 19, nama: "Nama Siswa 19", username: "@user19", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=19" },
+                { id: 20, nama: "Nama Siswa 20", username: "@user20", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=20" },
+                { id: 21, nama: "Nama Siswa 21", username: "@user21", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=21" },
+                { id: 22, nama: "Nama Siswa 22", username: "@user22", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=22" },
+                { id: 23, nama: "Nama Siswa 23", username: "@user23", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=23" },
+                { id: 24, nama: "Nama Siswa 24", username: "@user24", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=24" },
+                { id: 25, nama: "Nama Siswa 25", username: "@user25", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=25" },
+                { id: 26, nama: "Nama Siswa 26", username: "@user26", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=26" },
+                { id: 27, nama: "Nama Siswa 27", username: "@user27", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=27" },
+                { id: 28, nama: "Nama Siswa 28", username: "@user28", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=28" },
+                { id: 29, nama: "Nama Siswa 29", username: "@user29", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=29" },
+                { id: 30, nama: "Nama Siswa 30", username: "@user30", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=30" },
+                { id: 31, nama: "Nama Siswa 31", username: "@user31", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=31" },
+                { id: 32, nama: "Nama Siswa 32", username: "@user32", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=32" },
+                { id: 33, nama: "Nama Siswa 33", username: "@user33", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=33" },
+                { id: 34, nama: "Nama Siswa 34", username: "@user34", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=34" },
+                { id: 35, nama: "Nama Siswa 35", username: "@user35", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=35" },
+                { id: 36, nama: "Nama Siswa 36", username: "@user36", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=36" }
+            ],
+
+            // 5. DATA GALLERY (45 Foto)
+            dataGallery: [
+                "foto1.jpg", "foto2.jpg", "foto3.jpg", "foto4.jpg", "foto5.jpg", "foto6.jpg", "foto7.jpg", "foto8.jpg", "foto9.jpg",
+                "foto10.jpg", "foto11.jpg", "foto12.jpg", "foto13.jpg", "foto14.jpg", "foto15.jpg", "foto16.jpg", "foto17.jpg", "foto18.jpg",
+                "foto19.jpg", "foto20.jpg", "foto21.jpg", "foto22.jpg", "foto23.jpg", "foto24.jpg", "foto25.jpg", "foto26.jpg", "foto27.jpg",
+                "foto28.jpg", "foto29.jpg", "foto30.jpg", "foto31.jpg", "foto32.jpg", "foto33.jpg", "foto34.jpg", "foto35.jpg", "foto36.jpg",
+                "foto37.jpg", "foto38.jpg", "foto39.jpg", "foto40.jpg", "foto41.jpg", "foto42.jpg", "foto43.jpg", "foto44.jpg", "foto45.jpg"
+            ],
+
+            // 6. DATA PRESTASI (15 Slot)
+            dataPrestasi: [
+                { judul: "Juara 1 LKS TKJ", deskripsi: "Meraih juara 1 dalam lomba kompetensi siswa bidang IT networking.", foto: "prestasi1.jpg" },
+                { judul: "Juara 2 Futsal", deskripsi: "Turnamen olahraga sekolah tingkat XII.", foto: "prestasi2.jpg" },
+                { judul: "Juara 3 Basket", deskripsi: "Turnamen olahraga sekolah tingkat XII.", foto: "prestasi3.jpg" },
+                { judul: "Juara 1 Kebersihan", deskripsi: "Kelas terbersih periode semester ganjil.", foto: "prestasi4.jpg" },
+                { judul: "Prestasi 5", deskripsi: "Deskripsi di sini", foto: "p5.jpg" },
+                { judul: "Prestasi 6", deskripsi: "Deskripsi di sini", foto: "p6.jpg" },
+                { judul: "Prestasi 7", deskripsi: "Deskripsi di sini", foto: "p7.jpg" },
+                { judul: "Prestasi 8", deskripsi: "Deskripsi di sini", foto: "p8.jpg" },
+                { judul: "Prestasi 9", deskripsi: "Deskripsi di sini", foto: "p9.jpg" },
+                { judul: "Prestasi 10", deskripsi: "Deskripsi di sini", foto: "p10.jpg" },
+                { judul: "Prestasi 11", deskripsi: "Deskripsi di sini", foto: "p11.jpg" },
+                { judul: "Prestasi 12", deskripsi: "Deskripsi di sini", foto: "p12.jpg" },
+                { judul: "Prestasi 13", deskripsi: "Deskripsi di sini", foto: "p13.jpg" },
+                { judul: "Prestasi 14", deskripsi: "Deskripsi di sini", foto: "p14.jpg" },
+                { judul: "Prestasi 15", deskripsi: "Deskripsi di sini", foto: "p15.jpg" }
+            ]
+        }));
+
+        // Pagination Logic (TETAP SAMA)
+        Alpine.data('pagination', (sourceData, perPage) => ({
+            page: 1,
+            perPage: perPage,
+            totalData: sourceData,
+            get totalPages() { return Math.ceil(this.totalData.length / this.perPage); },
+            get pagedData() {
+                let start = (this.page - 1) * this.perPage;
+                return this.totalData.slice(start, start + this.perPage);
+            },
+            nextPage() { if (this.page < this.totalPages) this.page++; },
+            prevPage() { if (this.page > 1) this.page--; }
+        }));
+    });
+</script>
+</body>
+</html>
