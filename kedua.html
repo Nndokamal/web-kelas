@@ -75,13 +75,16 @@
 .nav-link.active::after {
     width: 100% !important;
 }
+
+[x-cloak] {
+    display: none !important;
+}
     </style>
 </head>
-<body class="bg-darkBg text-white font-sans overflow-x-hidden" x-data="mainData">
-    <body class="..." x-data="mainData" @scroll.window="updateActiveSection">
+<body class="bg-darkBg text-white font-sans overflow-x-hidden" x-data="mainData" @scroll.window="updateActiveSection">
 
     <!-- NAVBAR -->
-    <nav class="fixed w-full z-50 bg-[#0f172a]/95 backdrop-blur-md py-4 border-b border-white/5">
+    <nav class="fixed w-full z-50 bg-[#0f172a]/95 backdrop-blur-md py-4 border-b border-white/5" @click.outside="mobileMenu = false">
         <div class="container mx-auto px-6 flex justify-between items-center">
             <div class="flex items-center space-x-3">
                 <div class="bg-blue-600 p-2 rounded-xl shadow-[0_0_15px_rgba(59,130,246,0.3)]">
@@ -91,14 +94,28 @@
             </div>
             <!-- Font navbar diperbesar sedikit -->
             <div class="hidden md:flex space-x-8 text-[16px]">
-    <a href="#home" class="nav-link" :class="activeSection === 'home' ? 'active' : ''">Home</a>
-    <a href="#tentang" class="nav-link" :class="activeSection === 'tentang' ? 'active' : ''">Tentang</a>
-    <a href="#media" class="nav-link" :class="activeSection === 'media' ? 'active' : ''">Media</a>
-    <a href="#struktur" class="nav-link" :class="activeSection === 'struktur' ? 'active' : ''">Struktur</a>
-    <a href="#anggota" class="nav-link" :class="activeSection === 'anggota' ? 'active' : ''">Anggota</a>
-    <a href="#gallery" class="nav-link" :class="activeSection === 'gallery' ? 'active' : ''">Gallery</a>
-    <a href="#prestasi" class="nav-link" :class="activeSection === 'prestasi' ? 'active' : ''">Prestasi</a>
-</div>
+                <a href="#home" class="nav-link" :class="activeSection === 'home' ? 'active' : ''">Home</a>
+                <a href="#tentang" class="nav-link" :class="activeSection === 'tentang' ? 'active' : ''">Tentang</a>
+                <a href="#media" class="nav-link" :class="activeSection === 'media' ? 'active' : ''">Media</a>
+                <a href="#struktur" class="nav-link" :class="activeSection === 'struktur' ? 'active' : ''">Struktur</a>
+                <a href="#anggota" class="nav-link" :class="activeSection === 'anggota' ? 'active' : ''">Anggota</a>
+                <a href="#gallery" class="nav-link" :class="activeSection === 'gallery' ? 'active' : ''">Gallery</a>
+                <a href="#prestasi" class="nav-link" :class="activeSection === 'prestasi' ? 'active' : ''">Prestasi</a>
+            </div>
+            <button @click="mobileMenu = !mobileMenu" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-white/10 bg-white/5 text-white hover:bg-white/10 transition">
+                <i :class="mobileMenu ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'"></i>
+            </button>
+        </div>
+        <div x-cloak x-show="mobileMenu" x-transition class="md:hidden absolute inset-x-0 top-full bg-[#0f172a]/95 backdrop-blur-xl border border-white/10 rounded-b-3xl mt-2 p-6">
+            <div class="flex flex-col gap-4 text-center">
+                <a href="#home" @click="mobileMenu = false" class="nav-link text-lg font-semibold">Home</a>
+                <a href="#tentang" @click="mobileMenu = false" class="nav-link text-lg font-semibold">Tentang</a>
+                <a href="#media" @click="mobileMenu = false" class="nav-link text-lg font-semibold">Media</a>
+                <a href="#struktur" @click="mobileMenu = false" class="nav-link text-lg font-semibold">Struktur</a>
+                <a href="#anggota" @click="mobileMenu = false" class="nav-link text-lg font-semibold">Anggota</a>
+                <a href="#gallery" @click="mobileMenu = false" class="nav-link text-lg font-semibold">Gallery</a>
+                <a href="#prestasi" @click="mobileMenu = false" class="nav-link text-lg font-semibold">Prestasi</a>
+            </div>
         </div>
     </nav>
 
@@ -238,21 +255,16 @@
             <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-lg italic leading-relaxed text-sm md:text-base">
                 Selamat datang di XII TKJ 2 — Kelas yang penuh keberanian dan harapan. Mari ciptakan cerita terbaik kita, hari ini dan seterusnya! 🌟👟
             </p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 <template x-for="item in pagedData" :key="item.id">
-                    <div class="flex flex-col items-start">
-                        <div class="w-full min-h-[160px] bg-slate-700 p-8 rounded-3xl relative mb-8 flex items-center justify-center italic text-gray-300 text-sm leading-relaxed border border-white/5 shadow-xl">
-                            <span x-text="item.quote"></span>
-                            <div class="bubble-triangle"></div>
-                        </div>
-                        <div class="flex items-center space-x-5 ml-4">
-                            <div class="w-16 h-16 bg-slate-500 rounded-full border-4 border-white/10 shadow-lg overflow-hidden">
-                                <img :src="item.foto" class="w-full h-full object-cover" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Felix'">
-                            </div>
-                            <div class="text-left text-white">
-                                <p class="font-bold text-lg tracking-tight" x-text="item.nama"></p>
-                                <p class="text-accentBlue text-xs font-bold uppercase tracking-widest" x-text="item.username"></p>
-                            </div>
+                    <div class="group bg-slate-900/90 border border-white/10 rounded-3xl p-6 shadow-[0_0_30px_rgba(15,23,42,0.35)] hover:shadow-[0_0_35px_rgba(59,130,246,0.30)] transition-all duration-300">
+                        <button type="button" @click="openImage(item.foto)" class="mx-auto w-24 h-24 rounded-full overflow-hidden border-4 border-white/10 shadow-xl mb-5 transition-transform duration-300 hover:scale-105 focus:outline-none sm:w-28 sm:h-28">
+                            <img :src="item.foto" class="w-full h-full object-cover" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Felix'" alt="Foto anggota">
+                        </button>
+                        <div class="text-center text-white">
+                            <p class="text-base sm:text-lg font-bold tracking-tight mb-2" x-text="item.nama"></p>
+                            <p class="text-[10px] sm:text-xs uppercase tracking-[0.35em] text-accentBlue mb-2" x-text="`No. ${item.id}`"></p>
+                            <p class="text-sm text-gray-400" x-text="item.username"></p>
                         </div>
                     </div>
                 </template>
@@ -268,6 +280,11 @@
                 </template>
                 <button @click="nextPage()" class="px-6 py-2 bg-white text-darkBg font-bold rounded-lg hover:bg-blue-600 hover:text-white transition">Next</button>
             </div>
+        </div>
+
+        <div x-show="selectedImage" x-transition class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/80">
+            <button @click="closeImage()" class="absolute top-6 left-6 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xl font-bold text-white hover:bg-white/20 transition">&lt;</button>
+            <img :src="selectedImage" class="max-h-[85vh] max-w-[90vw] rounded-3xl border border-white/20 shadow-2xl object-cover" alt="Gambar anggota diperbesar">
         </div>
     </section>
 
@@ -393,6 +410,7 @@
             // TAMBAHAN KODE TERBARU UNTUK SCROLL SPY
             // ==========================================
             activeSection: 'home',
+            mobileMenu: false,
             updateActiveSection() {
                 const sections = ['home', 'tentang', 'media', 'struktur', 'anggota', 'gallery', 'prestasi'];
                 const scrollPos = window.pageYOffset + 200; // Angka 200 adalah sensitivitas deteksi
@@ -507,6 +525,9 @@
                 let start = (this.page - 1) * this.perPage;
                 return this.totalData.slice(start, start + this.perPage);
             },
+            selectedImage: null,
+            openImage(source) { this.selectedImage = source; },
+            closeImage() { this.selectedImage = null; },
             nextPage() { if (this.page < this.totalPages) this.page++; },
             prevPage() { if (this.page > 1) this.page--; }
         }));
