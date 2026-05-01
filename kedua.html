@@ -5,21 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LASTTTERO - XII TKJ 2</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x/dist/cdn.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     
     <script>
         tailwind.config = {
             theme: {
                 extend: {
+                    screen: {"customHp": "950px"},
                     colors: { darkBg: '#0f172a', accentBlue: '#3b82f6' },
                     animation: { 'float': 'floating 3s ease-in-out infinite' },
                     keyframes: { floating: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } } }
                 }
             }
         }
+            document.addEventListener('alpine:init', () => {
+        console.log("Alpine jalan!");
+    });
+
     </script>
     <style>
+        /* sedikit rapikan */
+        .blueBotton {
+            display: block;
+        }
+
         /* Nav Link Effect */
         .nav-link { position: relative; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; transition: all 0.3s ease; }
         .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: #3b82f6; transition: width 0.3s; box-shadow: 0 0 10px #3b82f6; }
@@ -52,53 +62,110 @@
         .sosmed-card:hover img { filter: brightness(0.5) scale(1.05); }
         /* Efek Glow & Shadow pada Garis Struktur */
 
-/* Animasi opsional agar garis berkedip pelan */
-.line-v, .line-h {
-    animation: lineGlow 3s infinite alternate;
-}
+        /* Animasi opsional agar garis berkedip pelan */
+        .line-v, .line-h {
+            animation: lineGlow 3s infinite alternate;
+        }
 
-@keyframes lineGlow {
-    from {
-        filter: brightness(1) drop-shadow(0 0 2px #00ccff);
-    }
-    to {
-        filter: brightness(1.5) drop-shadow(0 0 8px #00ccff);
-    }
-}
+        @keyframes lineGlow {
+            from {
+                filter: brightness(1) drop-shadow(0 0 2px #00ccff);
+            }
+            to {
+                filter: brightness(1.5) drop-shadow(0 0 8px #00ccff);
+            }
+        }
 
-/* Warna saat menu aktif (Scroll Spy) */
-.nav-link.active {
-    color: #3b82f6 !important;
-    text-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
-}
+        /* Warna saat menu aktif (Scroll Spy) */
+        .nav-link.active {
+            color: #3b82f6 !important;
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+        }
 
-.nav-link.active::after {
-    width: 100% !important;
-}
+        .nav-link.active::after {
+            width: 100% !important;
+        }
+        
+        /* sedikit penambahan */
+
+        .navbar {
+            width: 100%;
+            max-width: 1280px; 
+            margin-left: auto;
+            margin-right: auto;
+
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @media (max-width: 950px) {
+            .navbarDesktop{
+                display: none !important;
+            }
+
+            .navbarMobile{
+                display: block !important;
+            }
+        }
+
+
+        [x-cloak] {
+            display: none !important;
+        }
+        
     </style>
 </head>
-<body class="bg-darkBg text-white font-sans overflow-x-hidden" x-data="mainData">
-    <body class="..." x-data="mainData" @scroll.window="updateActiveSection">
+<body class="bg-darkBg text-white font-sans overflow-x-hidden" x-data="mainData()" x-init="updateActiveSection()" @scroll.window="updateActiveSection">
 
     <!-- NAVBAR -->
-    <nav class="fixed w-full z-50 bg-[#0f172a]/95 backdrop-blur-md py-4 border-b border-white/5">
-        <div class="container mx-auto px-6 flex justify-between items-center">
+    <nav class="fixed w-full z-50 bg-[#0f172a]/95 backdrop-blur-md py-4 border-b border-white/5" x-data="{ open: false }">    
+        <div class="navbar">
+
+            <!-- LOGO -->
             <div class="flex items-center space-x-3">
                 <div class="bg-blue-600 p-2 rounded-xl shadow-[0_0_15px_rgba(59,130,246,0.3)]">
                     <i class="fas fa-laptop-code text-white text-xl"></i>
                 </div>
-                <h1 class="text-4xl font-bold tracking-tighter brand-glow uppercase">LASTT<span class="text-accentBlue">TERO</span></h1>
+                <h1 class="text-4xl font-bold tracking-tighter brand-glow uppercase">
+                    LASTT<span class="text-accentBlue">TERO</span>
+                </h1>
             </div>
-            <!-- Font navbar diperbesar sedikit -->
-            <div class="hidden md:flex space-x-8 text-[16px]">
-    <a href="#home" class="nav-link" :class="activeSection === 'home' ? 'active' : ''">Home</a>
-    <a href="#tentang" class="nav-link" :class="activeSection === 'tentang' ? 'active' : ''">Tentang</a>
-    <a href="#media" class="nav-link" :class="activeSection === 'media' ? 'active' : ''">Media</a>
-    <a href="#struktur" class="nav-link" :class="activeSection === 'struktur' ? 'active' : ''">Struktur</a>
-    <a href="#anggota" class="nav-link" :class="activeSection === 'anggota' ? 'active' : ''">Anggota</a>
-    <a href="#gallery" class="nav-link" :class="activeSection === 'gallery' ? 'active' : ''">Gallery</a>
-    <a href="#prestasi" class="nav-link" :class="activeSection === 'prestasi' ? 'active' : ''">Prestasi</a>
-</div>
+
+            <!-- MENU DESKTOP -->
+            <div class="flex space-x-4 md:space-x-4 lg:space-x-8 text-[16px] navbarDesktop">
+                <a href="#home" class="nav-link" :class="activeSection === 'home' ? 'active' : ''">Home</a>
+                <a href="#tentang" class="nav-link responsive" :class="activeSection === 'tentang' ? 'active' : ''">Tentang</a>
+                <a href="#media" class="nav-link responsive" :class="activeSection === 'media' ? 'active' : ''">Media</a>
+                <a href="#struktur" class="nav-link responsive" :class="activeSection === 'struktur' ? 'active' : ''">Struktur</a>
+                <a href="#anggota" class="nav-link responsive" :class="activeSection === 'anggota' ? 'active' : ''">Anggota</a>
+                <a href="#gallery" class="nav-link responsive" :class="activeSection === 'gallery' ? 'active' : ''">Gallery</a>
+                <a href="#prestasi" class="nav-link responsive" :class="activeSection === 'prestasi' ? 'active' : ''">Prestasi</a>
+            </div>
+
+            <!-- BURGER BUTTON -->
+            <button @click="open = !open" class=" hidden text-white text-2xl focus:outline-none navbarMobile">
+                <i class="fas" :class="open ? 'fa-xmark' : 'fa-bars'"></i>
+            </button>
+        </div>
+
+        <!-- MENU MOBILE -->
+        <div x-show="open"
+             x-cloak
+             x-transition
+             @click.outside="open = false"
+             class="customHp:hidden bg-[#0f172a]/95 backdrop-blur-md px-6 pb-6 pt-4 space-y-4">
+
+            <a @click="open=false" href="#home" class="block nav-link">Home</a>
+            <a @click="open=false" href="#tentang" class="block nav-link">Tentang</a>
+            <a @click="open=false" href="#media" class="block nav-link">Media</a>
+            <a @click="open=false" href="#struktur" class="block nav-link">Struktur</a>
+            <a @click="open=false" href="#anggota" class="block nav-link">Anggota</a>
+            <a @click="open=false" href="#gallery" class="block nav-link">Gallery</a>
+            <a @click="open=false" href="#prestasi" class="block nav-link">Prestasi</a>
         </div>
     </nav>
 
@@ -109,7 +176,7 @@
             Official Website
         </div>
         <h1 class="text-6xl md:text-9xl font-black mb-4 uppercase tracking-tighter">
-            WELCOME TO <br class="md:hidden"> <span class="text-accentBlue">XII TKJ 2</span>
+            WELCOME TO <br class="md:hidden"> <span class="text-accentBlue blueBotton">XII TKJ 2</span>
         </h1>
         <p class="text-lg md:text-xl text-gray-400 font-medium tracking-wide">"Jadikan setiap hari sebuah petualangan. Raih impian, ukir prestasi!"</p>
     </section>
@@ -202,7 +269,7 @@
             <div class="max-w-4xl mx-auto">
                 <div class="bg-indigo-950/80 p-6 rounded-2xl w-64 mx-auto border border-indigo-400/50 shadow-[0_0_30px_rgba(129,140,248,0.4)] hover:scale-105 transition duration-300">
                     <p class="text-[10px] font-bold uppercase mb-1 text-blue-300">Wali Kelas</p>
-                    <h4 class="text-xl font-bold italic">Nina Fauziah</h4>
+                    <h4 class="text-xl font-bold italic">Toetik irawati, S.Pd</h4>
                 </div>
                 <div class="line-v h-12"></div>
                 <div class="line-h w-1/2 mx-auto"></div>
@@ -210,21 +277,21 @@
                 <div class="flex justify-around -mt-1">
                     <div class="bg-cyan-900/80 p-5 rounded-xl w-60 border border-cyan-400/50 shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:scale-105 transition">
                         <p class="text-[10px] font-bold uppercase mb-1 text-cyan-300 tracking-widest">Ketua Kelas</p>
-                        <h4 class="font-bold">Rizki Hadiwijaya</h4>
+                        <h4 class="font-bold">Hayyan Muhammad</h4>
                     </div>
                     <div class="bg-cyan-900/80 p-5 rounded-xl w-60 border border-cyan-400/50 shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:scale-105 transition">
                         <p class="text-[10px] font-bold uppercase mb-1 text-cyan-300 tracking-widest">Wakil Ketua</p>
-                        <h4 class="font-bold">Siti Lutfiana Ulfa</h4>
+                        <h4 class="font-bold">Wisnu Haekal</h4>
                     </div>
                 </div>
                 <div class="line-v h-12"></div>
                 <div class="line-h w-3/4 mx-auto"></div>
                 <div class="flex justify-between px-[12%]"><div class="line-v h-10"></div><div class="line-v h-10"></div><div class="line-v h-10"></div><div class="line-v h-10"></div></div>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                    <div class="bg-emerald-900/60 p-5 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-emerald-300">Bendahara 1</p><p class="text-sm font-bold">Alisa Putri R.</p></div>
-                    <div class="bg-emerald-900/60 p-5 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-emerald-300">Bendahara 2</p><p class="text-sm font-bold">Suci Atika R.</p></div>
-                    <div class="bg-rose-950/60 p-5 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-rose-300">Sekretaris 1</p><p class="text-sm font-bold">Elisa Dwi M.</p></div>
-                    <div class="bg-rose-950/60 p-5 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-rose-300">Sekretaris 2</p><p class="text-sm font-bold">Septia Ramadani</p></div>
+                    <div class="bg-emerald-900/60 p-5 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-emerald-300">Bendahara 1</p><p class="text-sm font-bold">Anugerah Dewi Masyitoh</p></div>
+                    <div class="bg-emerald-900/60 p-5 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-emerald-300">Bendahara 2</p><p class="text-sm font-bold">Nur Layli Isna Setyowati</p></div>
+                    <div class="bg-rose-950/60 p-5 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-rose-300">Sekretaris 1</p><p class="text-sm font-bold">Muhammad Fuad Hasan</p></div>
+                    <div class="bg-rose-950/60 p-5 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-rose-300">Sekretaris 2</p><p class="text-sm font-bold">Prisha Ayu Fhara Setiawan</p></div>
                 </div>
             </div>
         </div>
