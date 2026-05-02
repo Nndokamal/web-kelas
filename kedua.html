@@ -269,7 +269,7 @@
             <div class="max-w-4xl mx-auto">
                 <div class="bg-indigo-950/80 p-6 rounded-2xl w-64 mx-auto border border-indigo-400/50 shadow-[0_0_30px_rgba(129,140,248,0.4)] hover:scale-105 transition duration-300">
                     <p class="text-[10px] font-bold uppercase mb-1 text-blue-300">Wali Kelas</p>
-                    <h4 class="text-xl font-bold italic">Toetik irawati, S.Pd</h4>
+                    <h4 class="text-xl font-bold italic" x-text="config.waliKelas"></h4>
                 </div>
                 <div class="line-v h-12"></div>
                 <div class="line-h w-1/2 mx-auto"></div>
@@ -277,21 +277,21 @@
                 <div class="flex justify-around -mt-1">
                     <div class="bg-cyan-900/80 p-5 rounded-xl w-60 border border-cyan-400/50 shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:scale-105 transition">
                         <p class="text-[10px] font-bold uppercase mb-1 text-cyan-300 tracking-widest">Ketua Kelas</p>
-                        <h4 class="font-bold">Hayyan Muhammad</h4>
+                        <h4 class="font-bold" x-text="config.ketua"></h4>
                     </div>
                     <div class="bg-cyan-900/80 p-5 rounded-xl w-60 border border-cyan-400/50 shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:scale-105 transition">
                         <p class="text-[10px] font-bold uppercase mb-1 text-cyan-300 tracking-widest">Wakil Ketua</p>
-                        <h4 class="font-bold">Wisnu Haekal</h4>
+                        <h4 class="font-bold" x-text="config.wakil"></h4>
                     </div>
                 </div>
                 <div class="line-v h-12"></div>
                 <div class="line-h w-3/4 mx-auto"></div>
                 <div class="flex justify-between px-[12%]"><div class="line-v h-10"></div><div class="line-v h-10"></div><div class="line-v h-10"></div><div class="line-v h-10"></div></div>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                    <div class="bg-emerald-900/60 p-5 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-emerald-300">Bendahara 1</p><p class="text-sm font-bold">Anugerah Dewi Masyitoh</p></div>
-                    <div class="bg-emerald-900/60 p-5 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-emerald-300">Bendahara 2</p><p class="text-sm font-bold">Nur Layli Isna Setyowati</p></div>
-                    <div class="bg-rose-950/60 p-5 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-rose-300">Sekretaris 1</p><p class="text-sm font-bold">Muhammad Fuad Hasan</p></div>
-                    <div class="bg-rose-950/60 p-5 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-rose-300">Sekretaris 2</p><p class="text-sm font-bold">Prisha Ayu Fhara Setiawan</p></div>
+                    <div class="bg-emerald-900/60 p-5 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-emerald-300">Bendahara 1</p><p class="text-sm font-bold" x-text="config.bendahara1"></p></div>
+                    <div class="bg-emerald-900/60 p-5 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-emerald-300">Bendahara 2</p><p class="text-sm font-bold" x-text="config.bendahara2"></p></div>
+                    <div class="bg-rose-950/60 p-5 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-rose-300">Sekretaris 1</p><p class="text-sm font-bold" x-text="config.sekretaris1"></p></div>
+                    <div class="bg-rose-950/60 p-5 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-rose-300">Sekretaris 2</p><p class="text-sm font-bold" x-text="config.sekretaris2"></p></div>
                 </div>
             </div>
         </div>
@@ -307,20 +307,23 @@
             </p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
                 <template x-for="item in pagedData" :key="item.id">
-                    <div class="flex flex-col items-start">
-                        <div class="w-full min-h-[160px] bg-slate-700 p-8 rounded-3xl relative mb-8 flex items-center justify-center italic text-gray-300 text-sm leading-relaxed border border-white/5 shadow-xl">
-                            <span x-text="item.quote"></span>
-                            <div class="bubble-triangle"></div>
+                    <div @click="selected = item" class="cursor-pointer group bg-slate-800/60 p-6 rounded-3xl border border-white/5 shadow-xl hover:scale-105 transition">
+                    
+                        <!-- FOTO -->
+                        <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-white/10">
+                            <img :src="item.foto" class="w-full h-full object-cover">
                         </div>
-                        <div class="flex items-center space-x-5 ml-4">
-                            <div class="w-16 h-16 bg-slate-500 rounded-full border-4 border-white/10 shadow-lg overflow-hidden">
-                                <img :src="item.foto" class="w-full h-full object-cover" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Felix'">
-                            </div>
-                            <div class="text-left text-white">
-                                <p class="font-bold text-lg tracking-tight" x-text="item.nama"></p>
-                                <p class="text-accentBlue text-xs font-bold uppercase tracking-widest" x-text="item.username"></p>
-                            </div>
-                        </div>
+                    
+                        <!-- NAMA -->
+                        <p class="font-bold text-lg text-white" x-text="item.nama"></p>
+                    
+                        <!-- USERNAME -->
+                        <p class="text-accentBlue text-xs uppercase font-bold tracking-widest" x-text="item.username"></p>
+                    
+                        <!-- NOMOR -->
+                        <p class="text-gray-400 text-sm mt-2">
+                            <!-- 👤 No. <span x-text="item.id"></span> -->
+                        </p>
                     </div>
                 </template>
             </div>
@@ -334,6 +337,33 @@
                             x-text="p"></button>
                 </template>
                 <button @click="nextPage()" class="px-6 py-2 bg-white text-darkBg font-bold rounded-lg hover:bg-blue-600 hover:text-white transition">Next</button>
+            </div>
+        </div>
+
+                <!-- MODAL -->
+        <div x-show="selected"
+             x-transition
+             x-cloak
+             class="fixed inset-0 bg-black/80 flex items-center justify-center z-50">
+
+            <div class="bg-slate-900 p-8 rounded-3xl text-center relative w-80">
+            
+                <!-- CLOSE -->
+                <button @click="selected = null" class="absolute top-3 left-3 text-white text-xl">←</button>
+            
+                <!-- FOTO -->
+                <div class="w-28 h-28 mx-auto mb-4 rounded-full overflow-hidden border-4 border-white/10">
+                    <img :src="selected.foto" class="w-full h-full object-cover">
+                </div>
+            
+                <!-- NAMA -->
+                <h2 class="text-xl font-bold" x-text="selected.nama"></h2>
+            
+                <!-- USERNAME -->
+                <p class="text-accentBlue text-sm" x-text="selected.username"></p>
+            
+                <!-- NOMOR -->
+                <p class="text-gray-400 mt-2">No. <span x-text="selected.id"></span></p>
             </div>
         </div>
     </section>
@@ -452,6 +482,7 @@
         </div>
     </footer>
 
+    <!-- our brain are shrinking -->
     <!-- ALPINE JS DATA -->
    <script>
     document.addEventListener('alpine:init', () => {
@@ -459,6 +490,7 @@
             // ==========================================
             // TAMBAHAN KODE TERBARU UNTUK SCROLL SPY
             // ==========================================
+            selected: null,
             activeSection: 'home',
             updateActiveSection() {
                 const sections = ['home', 'tentang', 'media', 'struktur', 'anggota', 'gallery', 'prestasi'];
@@ -478,10 +510,10 @@
                 bgHome: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4',
                 bgStats: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f',
                 
-                // 2. DATA STRUKTUR
+                // 2. DATA STRUKTUR (tidak bekerja)
                 totalSiswa: 36, totalCowok: 26, totalCewek: 10,
-                waliKelas: "Nina Fauziah", ketua: "Rizki Hadiwijaya", wakil: "Siti Lutfiana Ulfa",
-                bendahara1: "Alisa Putri R.", bendahara2: "Suci Atika R.", sekretaris1: "Elisa Dwi M.", sekretaris2: "Septia Ramadani",
+                waliKelas: "Toetik irawati, S.Pd", ketua: "Hayyan Muhammad", wakil: "Wisnu Haekal",
+                bendahara1: "Anugerah Dewi Masyitoh", bendahara2: "Nur Layli Isna Setyowati", sekretaris1: "Muhammad Fuad Hasan", sekretaris2: "Prisha Ayu Fhara Setiawan",
                 alamatFull: "Jl. K. S. Tubun No.3, RT.01/RW.02, Demaan, Kec. Jepara, Kabupaten Jepara",
                 
                 // 3. SOSIAL MEDIA (Link & Background Card)
@@ -497,42 +529,42 @@
 
             // 4. DATA ANGGOTA (36 Slot)
             dataAnggota: [
-                { id: 1, nama: "Nando Fadlikal", username: "@nandofad", quote: "Teruslah belajar sampai laptopmu error.", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=Nando" },
-                { id: 2, nama: "Ahmad Syahrul", username: "@syahrul", quote: "Coding adalah seni dalam mengetik.", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=Syahrul" },
-                { id: 3, nama: "Bagas Pratama", username: "@bagas", quote: "Stay humble, stay hungry.", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=Bagas" },
-                { id: 4, nama: "Nama Siswa 4", username: "@user4", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=4" },
-                { id: 5, nama: "Nama Siswa 5", username: "@user5", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=5" },
-                { id: 6, nama: "Nama Siswa 6", username: "@user6", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=6" },
-                { id: 7, nama: "Nama Siswa 7", username: "@user7", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=7" },
-                { id: 8, nama: "Nama Siswa 8", username: "@user8", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=8" },
-                { id: 9, nama: "Nama Siswa 9", username: "@user9", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=9" },
-                { id: 10, nama: "Nama Siswa 10", username: "@user10", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=10" },
-                { id: 11, nama: "Nama Siswa 11", username: "@user11", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=11" },
-                { id: 12, nama: "Nama Siswa 12", username: "@user12", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=12" },
-                { id: 13, nama: "Nama Siswa 13", username: "@user13", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=13" },
-                { id: 14, nama: "Nama Siswa 14", username: "@user14", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=14" },
-                { id: 15, nama: "Nama Siswa 15", username: "@user15", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=15" },
-                { id: 16, nama: "Nama Siswa 16", username: "@user16", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=16" },
-                { id: 17, nama: "Nama Siswa 17", username: "@user17", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=17" },
-                { id: 18, nama: "Nama Siswa 18", username: "@user18", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=18" },
-                { id: 19, nama: "Nama Siswa 19", username: "@user19", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=19" },
-                { id: 20, nama: "Nama Siswa 20", username: "@user20", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=20" },
-                { id: 21, nama: "Nama Siswa 21", username: "@user21", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=21" },
-                { id: 22, nama: "Nama Siswa 22", username: "@user22", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=22" },
-                { id: 23, nama: "Nama Siswa 23", username: "@user23", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=23" },
-                { id: 24, nama: "Nama Siswa 24", username: "@user24", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=24" },
-                { id: 25, nama: "Nama Siswa 25", username: "@user25", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=25" },
-                { id: 26, nama: "Nama Siswa 26", username: "@user26", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=26" },
-                { id: 27, nama: "Nama Siswa 27", username: "@user27", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=27" },
-                { id: 28, nama: "Nama Siswa 28", username: "@user28", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=28" },
-                { id: 29, nama: "Nama Siswa 29", username: "@user29", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=29" },
-                { id: 30, nama: "Nama Siswa 30", username: "@user30", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=30" },
-                { id: 31, nama: "Nama Siswa 31", username: "@user31", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=31" },
-                { id: 32, nama: "Nama Siswa 32", username: "@user32", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=32" },
-                { id: 33, nama: "Nama Siswa 33", username: "@user33", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=33" },
-                { id: 34, nama: "Nama Siswa 34", username: "@user34", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=34" },
-                { id: 35, nama: "Nama Siswa 35", username: "@user35", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=35" },
-                { id: 36, nama: "Nama Siswa 36", username: "@user36", quote: "Quotes di sini", foto: "https://api.dicebear.com/7.x/avataaars/svg?seed=36" }
+                { id: 1, nama: "Adwitya Rajendra Putra", username: "@adwitiya", quote: "Teruslah belajar sampai laptopmu error.", foto: "students/IMG_5083.JPG" },
+                { id: 2, nama: "Ahmad Rifai", username: "@syahrul", quote: "Coding adalah seni", foto: "students/IMG_5090.JPG" },
+                { id: 3, nama: "Anandiza Lenka Fausta", username: "@sukardih", quote: "Stay humble, stay hungry.", foto: "students/IMG_5093.JPG" },
+                { id: 4, nama: "Anugrah Dewi Masyitoh", username: "@user4", quote: "Quotes di sini", foto: "students/IMG_5097.JPG" },
+                { id: 5, nama: "Arkananta Weka Abhipraya", username: "@user5", quote: "Quotes di sini", foto: "students/IMG_5102.JPG" },
+                { id: 6, nama: "Audina Syaqinaku Tiara", username: "@user6", quote: "Quotes di sini", foto: "students/IMG_5105.JPG" },
+                { id: 7, nama: "Azril Khayru Naja", username: "@user7", quote: "Quotes di sini", foto: "students/IMG_5112.JPG" },
+                { id: 8, nama: "Chika Andharu Widiyanto", username: "@user8", quote: "Quotes di sini", foto: "students/IMG_5114.JPG" },
+                { id: 9, nama: "Devani Lukman Assyarofi", username: "@user9", quote: "Quotes di sini", foto: "students/IMG_5121.JPG" },
+                { id: 10, nama: "Dzakiyah Rafifah Artanti", username: "@user10", quote: "Quotes di sini", foto: "students/IMG_5127.JPG" },
+                { id: 11, nama: "Firnando Kristian", username: "@user11", quote: "Quotes di sini", foto: "students/IMG_5129.JPG" },
+                { id: 12, nama: "Hayyan Muhammad", username: "@user12", quote: "Quotes di sini", foto: "students/IMG_5134.JPG" },
+                { id: 13, nama: "Lunetta Lam'a Aileen", username: "@user13", quote: "Quotes di sini", foto: "students/IMG_5139.JPG" },
+                { id: 14, nama: "Miqdad Azizan Nasaha", username: "@user14", quote: "Quotes di sini", foto: "students/IMG_5145.JPG" },
+                { id: 15, nama: "Mochammad Tsaqif Asy-Syakur", username: "@user15", quote: "Quotes di sini", foto: "students/IMG_5150.JPG" },
+                { id: 16, nama: "Muhammad Al Himni Rusdi", username: "@user16", quote: "Quotes di sini", foto: "students/IMG_5155.JPG" },
+                { id: 17, nama: "Muhammad Cholil Fahrudin Setianto", username: "@user17", quote: "Quotes di sini", foto: "students/IMG_5161.JPG" },
+                { id: 18, nama: "Muhammad Farras Razan", username: "@user18", quote: "Quotes di sini", foto: "students/IMG_5167.JPG" },
+                { id: 19, nama: "Muhammad Fuad Hasan", username: "@user19", quote: "Quotes di sini", foto: "students/IMG_5171.JPG" },
+                { id: 20, nama: "Muhammad Habbie Sahada", username: "@user20", quote: "Quotes di sini", foto: "students/IMG_5179.JPG" },
+                { id: 21, nama: "Muhammad Joan Aditya Akbar", username: "@user21", quote: "Quotes di sini", foto: "students/IMG_5182.JPG" },
+                { id: 22, nama: "Muhammad Khai'zun Niamil Akbar", username: "@user22", quote: "Quotes di sini", foto: "students/IMG_5187.JPG" },
+                { id: 23, nama: "Muhammad Rifki Fahrizal", username: "@user23", quote: "Quotes di sini", foto: "students/IMG_5195.JPG" },
+                { id: 24, nama: "Muhammad Syamsul Huda", username: "@user24", quote: "Quotes di sini", foto: "students/IMG_5197.JPG" },
+                { id: 25, nama: "Nando Fadlikal Kamal", username: "@user25", quote: "Quotes di sini", foto: "students/IMG_5201.JPG" },
+                { id: 26, nama: "Nur Layli Isna Setyowati", username: "@user26", quote: "Quotes di sini", foto: "students/IMG_5205.JPG" },
+                { id: 27, nama: "Oryza S. Sugih Pratama", username: "@user27", quote: "Quotes di sini", foto: "students/IMG_5210.JPG" },
+                { id: 28, nama: "Prisha Ayu Fhara Setiawan", username: "@user28", quote: "Quotes di sini", foto: "students/IMG_5214.JPG" },
+                { id: 29, nama: "Rachis Fahri Albar", username: "@user29", quote: "Quotes di sini", foto: "students/IMG_5221.JPG" },
+                { id: 30, nama: "Rafika Nur Maresonia", username: "@user30", quote: "Quotes di sini", foto: "students/IMG_5225.JPG" },
+                { id: 31, nama: "Raihan Maula Muhammad", username: "@user31", quote: "Quotes di sini", foto: "students/IMG_5229.JPG" },
+                { id: 32, nama: "Risnandi Ahmad", username: "@user32", quote: "Quotes di sini", foto: "students/IMG_5235.JPG" },
+                { id: 33, nama: "Salma Khoirotunhisan", username: "@user33", quote: "Quotes di sini", foto: "students/IMG_5239.JPG" },
+                { id: 34, nama: "Tomi Arga Saputra", username: "@user34", quote: "Quotes di sini", foto: "students/IMG_5243.JPG" },
+                { id: 35, nama: "Viq Caula Anatasya", username: "@user35", quote: "Quotes di sini", foto: "students/IMG_5248.JPG" },
+                { id: 36, nama: "Wisnu Haekal", username: "@user36", quote: "Quotes di sini", foto: "students/IMG_5253.JPG" }
             ],
 
             // 5. DATA GALLERY (45 Foto)
