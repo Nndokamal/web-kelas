@@ -12,7 +12,7 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    screen: {"customHp": "950px"},
+                    screens: {"customHp": "950px", "customPagination": "420px"},
                     colors: { darkBg: '#0f172a', accentBlue: '#3b82f6' },
                     animation: { 'float': 'floating 3s ease-in-out infinite' },
                     keyframes: { floating: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } } }
@@ -266,32 +266,59 @@
         <div class="container mx-auto px-6 text-center">
             <h2 class="text-4xl font-bold mb-3 uppercase tracking-wider">Struktur Kelas</h2>
             <div class="title-underline"></div>
-            <div class="max-w-4xl mx-auto">
-                <div class="bg-indigo-950/80 p-6 rounded-2xl w-64 mx-auto border border-indigo-400/50 shadow-[0_0_30px_rgba(129,140,248,0.4)] hover:scale-105 transition duration-300">
-                    <p class="text-[10px] font-bold uppercase mb-1 text-blue-300">Wali Kelas</p>
-                    <h4 class="text-xl font-bold italic" x-text="config.waliKelas"></h4>
+            <div class="max-w-4xl mx-auto px-4">
+    
+                <!-- Wali Kelas -->
+                <div class="flex justify-center">
+                    <div class="bg-indigo-950/80 p-6 rounded-2xl w-full max-w-xs border border-indigo-400/50 shadow-[0_0_30px_rgba(129,140,248,0.4)] hover:scale-105 transition duration-300 text-center">
+                        <p class="text-[10px] font-bold uppercase mb-1 text-blue-300">Wali Kelas</p>
+                        <h4 class="text-xl font-bold italic" x-text="config.waliKelas"></h4>
+                    </div>
                 </div>
-                <div class="line-v h-12"></div>
+            
+                <!-- Garis -->
+                <div class="line-v h-10 mx-auto"></div>
                 <div class="line-h w-1/2 mx-auto"></div>
-                <div class="flex justify-around"><div class="line-v h-12"></div><div class="line-v h-12"></div></div>
-                <div class="flex justify-around -mt-1">
-                    <div class="bg-cyan-900/80 p-5 rounded-xl w-60 border border-cyan-400/50 shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:scale-105 transition">
+            
+                <!-- Ketua & Wakil -->
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-4">
+                    <div class="bg-cyan-900/80 p-5 rounded-xl w-full max-w-xs border border-cyan-400/50 shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:scale-105 transition text-center">
                         <p class="text-[10px] font-bold uppercase mb-1 text-cyan-300 tracking-widest">Ketua Kelas</p>
                         <h4 class="font-bold" x-text="config.ketua"></h4>
                     </div>
-                    <div class="bg-cyan-900/80 p-5 rounded-xl w-60 border border-cyan-400/50 shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:scale-105 transition">
+                
+                    <div class="bg-cyan-900/80 p-5 rounded-xl w-full max-w-xs border border-cyan-400/50 shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:scale-105 transition text-center">
                         <p class="text-[10px] font-bold uppercase mb-1 text-cyan-300 tracking-widest">Wakil Ketua</p>
                         <h4 class="font-bold" x-text="config.wakil"></h4>
                     </div>
                 </div>
-                <div class="line-v h-12"></div>
+            
+                <!-- Garis -->
+                <div class="line-v h-10 mx-auto"></div>
                 <div class="line-h w-3/4 mx-auto"></div>
-                <div class="flex justify-between px-[12%]"><div class="line-v h-10"></div><div class="line-v h-10"></div><div class="line-v h-10"></div><div class="line-v h-10"></div></div>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                    <div class="bg-emerald-900/60 p-5 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-emerald-300">Bendahara 1</p><p class="text-sm font-bold" x-text="config.bendahara1"></p></div>
-                    <div class="bg-emerald-900/60 p-5 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-emerald-300">Bendahara 2</p><p class="text-sm font-bold" x-text="config.bendahara2"></p></div>
-                    <div class="bg-rose-950/60 p-5 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-rose-300">Sekretaris 1</p><p class="text-sm font-bold" x-text="config.sekretaris1"></p></div>
-                    <div class="bg-rose-950/60 p-5 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition"><p class="text-[9px] uppercase font-bold text-rose-300">Sekretaris 2</p><p class="text-sm font-bold" x-text="config.sekretaris2"></p></div>
+            
+                <!-- Bendahara & Sekretaris -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+
+                    <div class="bg-emerald-900/60 p-5 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition text-center">
+                        <p class="text-[9px] uppercase font-bold text-emerald-300">Bendahara 1</p>
+                        <p class="text-sm font-bold" x-text="config.bendahara1"></p>
+                    </div>
+                
+                    <div class="bg-emerald-900/60 p-5 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition text-center">
+                        <p class="text-[9px] uppercase font-bold text-emerald-300">Bendahara 2</p>
+                        <p class="text-sm font-bold" x-text="config.bendahara2"></p>
+                    </div>
+                
+                    <div class="bg-rose-950/60 p-5 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition text-center">
+                        <p class="text-[9px] uppercase font-bold text-rose-300">Sekretaris 1</p>
+                        <p class="text-sm font-bold" x-text="config.sekretaris1"></p>
+                    </div>
+                
+                    <div class="bg-rose-950/60 p-5 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition text-center">
+                        <p class="text-[9px] uppercase font-bold text-rose-300">Sekretaris 2</p>
+                        <p class="text-sm font-bold" x-text="config.sekretaris2"></p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -305,39 +332,76 @@
             <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-lg italic leading-relaxed text-sm md:text-base">
                 Selamat datang di XII TKJ 2 — Kelas yang penuh keberanian dan harapan. Mari ciptakan cerita terbaik kita, hari ini dan seterusnya! 🌟👟
             </p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-10">
                 <template x-for="item in pagedData" :key="item.id">
-                    <div @click="selected = item" class="cursor-pointer group bg-slate-800/60 p-6 rounded-3xl border border-white/5 shadow-xl hover:scale-105 transition">
-                    
+
+                    <div @click="selected = item"
+                         class="cursor-pointer group bg-slate-800/60 p-3 sm:p-4 md:p-6 
+                                rounded-xl md:rounded-3xl border border-white/5 shadow-lg 
+                                hover:scale-105 transition text-center">
+                
                         <!-- FOTO -->
-                        <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-white/10">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 
+                                    mx-auto mb-2 sm:mb-3 md:mb-4 
+                                    rounded-full overflow-hidden border-2 md:border-4 border-white/10">
                             <img :src="item.foto" class="w-full h-full object-cover">
                         </div>
                     
                         <!-- NAMA -->
-                        <p class="font-bold text-lg text-white" x-text="item.nama"></p>
+                        <p class="font-semibold text-sm sm:text-base md:text-lg text-white leading-tight"
+                           x-text="item.nama"></p>
                     
                         <!-- USERNAME -->
-                        <p class="text-accentBlue text-xs uppercase font-bold tracking-widest" x-text="item.username"></p>
-                    
-                        <!-- NOMOR -->
-                        <p class="text-gray-400 text-sm mt-2">
-                            <!-- 👤 No. <span x-text="item.id"></span> -->
-                        </p>
+                        <p class="text-accentBlue text-[9px] sm:text-[10px] md:text-xs 
+                                  uppercase font-bold tracking-wide mt-1"
+                           x-text="item.username"></p>
                     </div>
                 </template>
             </div>
+
             <!-- Pagination Controls -->
-            <div class="mt-20 flex justify-center items-center space-x-3">
-                <button @click="prevPage()" class="px-6 py-2 bg-white text-darkBg font-bold rounded-lg hover:bg-blue-600 hover:text-white transition">Prev</button>
-                <template x-for="p in totalPages" :key="p">
-                    <button @click="page = p" 
-                            class="w-10 h-10 font-bold rounded-lg transition" 
-                            :class="page === p ? 'bg-blue-600 text-white shadow-[0_0_15px_rgba(59,130,246,0.6)]' : 'bg-white text-darkBg'" 
-                            x-text="p"></button>
-                </template>
-                <button @click="nextPage()" class="px-6 py-2 bg-white text-darkBg font-bold rounded-lg hover:bg-blue-600 hover:text-white transition">Next</button>
-            </div>
+            <div class="mt-12 md:mt-20 flex justify-center items-center gap-3">
+
+    <!-- PREV -->
+    <button @click="prevPage()" 
+        class="px-3 md:px-6 py-1.5 md:py-2 
+               text-xs md:text-base
+               bg-white text-darkBg font-bold rounded-lg 
+               hover:bg-blue-600 hover:text-white transition">
+        Prev
+    </button>
+
+    <!-- MOBILE VIEW -->
+    <div class="flex customPagination:hidden items-center text-sm font-bold text-white">
+        <span x-text="page"></span>
+        <span class="mx-1">/</span>
+        <span x-text="totalPages"></span>
+    </div>
+
+    <!-- DESKTOP VIEW -->
+    <div class="hidden customPagination:flex items-center gap-2">
+        <template x-for="p in totalPages" :key="p">
+            <button @click="page = p"
+                class="w-9 h-9 flex items-center justify-center 
+                       text-sm font-bold rounded-lg transition"
+                :class="page === p 
+                    ? 'bg-blue-600 text-white shadow-[0_0_10px_rgba(59,130,246,0.5)]' 
+                    : 'bg-white text-black'">
+                <span x-text="p"></span>
+            </button>
+        </template>
+    </div>
+
+    <!-- NEXT -->
+    <button @click="nextPage()" 
+        class="px-3 md:px-6 py-1.5 md:py-2 
+               text-xs md:text-base
+               bg-white text-darkBg font-bold rounded-lg 
+               hover:bg-blue-600 hover:text-white transition">
+        Next
+    </button>
+
+</div>
         </div>
 
                 <!-- MODAL -->
