@@ -125,15 +125,26 @@
     <nav class="fixed w-full z-50 bg-[#0f172a]/95 backdrop-blur-md py-4 border-b border-white/5" x-data="{ open: false }">    
         <div class="navbar">
 
-            <!-- LOGO -->
-            <div class="flex items-center space-x-3">
-                <div class="bg-blue-600 p-2 rounded-xl shadow-[0_0_15px_rgba(59,130,246,0.3)]">
-                    <i class="fas fa-laptop-code text-white text-xl"></i>
-                </div>
-                <h1 class="text-4xl font-bold tracking-tighter brand-glow uppercase">
-                    LASTT<span class="text-accentBlue">TERO</span>
-                </h1>
-            </div>
+           <!-- LOGO -->
+<div class="flex items-center space-x-3">
+    <!-- Container Logo Tanpa Background -->
+    <div class="w-12 h-12 flex items-center justify-center">
+        <!-- Jika config.logoUrl ada, tampilkan gambar dengan efek Glow -->
+        <template x-if="config.logoUrl">
+            <img :src="config.logoUrl" alt="Logo" 
+                 class="w-full h-full object-contain filter drop-shadow-[0_0_12px_rgba(59,130,246,0.8)] hover:drop-shadow-[0_0_20px_rgba(59,130,246,1)] transition-all duration-300">
+        </template>
+        
+        <!-- Ikon cadangan jika logo tidak ada, juga diberi efek glow -->
+        <template x-if="!config.logoUrl">
+            <i class="fas fa-laptop-code text-accentBlue text-2xl filter drop-shadow-[0_0_10px_rgba(59,130,246,0.6)]"></i>
+        </template>
+    </div>
+    
+    <h1 class="text-4xl font-bold tracking-tighter brand-glow uppercase">
+        LASTT<span class="text-accentBlue">TERO</span>
+    </h1>
+</div>
 
             <!-- MENU DESKTOP -->
             <div class="flex space-x-4 md:space-x-4 lg:space-x-8 text-[16px] navbarDesktop">
@@ -187,10 +198,10 @@
             <h2 class="text-4xl font-bold mb-3 uppercase tracking-wider text-accentBlue">Tentang XII TKJ 2</h2>
             <div class="title-underline"></div>
             <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-lg italic leading-relaxed text-sm md:text-base">
-                Selamat datang di XII TKJ 2 — Kelas yang penuh keberanian dan harapan. Mari ciptakan cerita terbaik kita, hari ini dan seterusnya! 🌟👟
+                XII TKJ 2 adalah rumah bagi para calon ahli teknologi masa depan. Di sini, kami belajar, berbagi, dan berproses bersama untuk mencapai impian di dunia Teknik Komputer dan Jaringan.
             </p>
         </div>
-        <div class="relative py-24 mt-10 shadow-inner overflow-hidden bg-blue-900">
+        <div class="relative py-32 mt-10 shadow-inner overflow-hidden bg-blue-900">
             <div class="absolute inset-0 opacity-40 bg-center bg-cover" :style="'background-image: url(' + config.bgStats + ')'"></div>
             <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10">
                 <div class="flex flex-col items-center"><span class="text-7xl font-black mb-2" x-text="config.totalSiswa"></span><span class="uppercase tracking-widest font-bold opacity-80">Students</span></div>
@@ -206,7 +217,7 @@
             <h2 class="text-4xl font-bold mb-3 uppercase tracking-wider text-accentBlue">Media Sosial</h2>
             <div class="title-underline"></div>
             <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-lg italic leading-relaxed text-sm md:text-base">
-                Selamat datang di XII TKJ 2 — Kelas yang penuh keberanian dan harapan. Mari ciptakan cerita terbaik kita, hari ini dan seterusnya! 🌟👟
+                Cerita mengalir di Instagram, suara hati berbisik di tempat tersendiri, imajinasi menari di TikTok, dan perasaan menemukan nadanya di Spotify. Tiga ruang, satu perjalanan diri.
             </p>
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -261,68 +272,96 @@
         </div>
     </section>
 
- <!-- STRUKTUR KELAS (SHADOW GLOW) -->
-    <section id="struktur" class="py-32 bg-slate-900/30">
-        <div class="container mx-auto px-6 text-center">
-            <h2 class="text-4xl font-bold mb-3 uppercase tracking-wider">Struktur Kelas</h2>
-            <div class="title-underline"></div>
-            <div class="max-w-4xl mx-auto px-4">
-    
-                <!-- Wali Kelas -->
-                <div class="flex justify-center">
-                    <div class="bg-indigo-950/80 p-6 rounded-2xl w-full max-w-xs border border-indigo-400/50 shadow-[0_0_30px_rgba(129,140,248,0.4)] hover:scale-105 transition duration-300 text-center">
-                        <p class="text-[10px] font-bold uppercase mb-1 text-blue-300">Wali Kelas</p>
-                        <h4 class="text-xl font-bold italic" x-text="config.waliKelas"></h4>
-                    </div>
-                </div>
-            
-                <!-- Garis -->
-                <div class="line-v h-10 mx-auto"></div>
-                <div class="line-h w-1/2 mx-auto"></div>
-            
-                <!-- Ketua & Wakil -->
-                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-4">
-                    <div class="bg-cyan-900/80 p-5 rounded-xl w-full max-w-xs border border-cyan-400/50 shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:scale-105 transition text-center">
-                        <p class="text-[10px] font-bold uppercase mb-1 text-cyan-300 tracking-widest">Ketua Kelas</p>
-                        <h4 class="font-bold" x-text="config.ketua"></h4>
-                    </div>
-                
-                    <div class="bg-cyan-900/80 p-5 rounded-xl w-full max-w-xs border border-cyan-400/50 shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:scale-105 transition text-center">
-                        <p class="text-[10px] font-bold uppercase mb-1 text-cyan-300 tracking-widest">Wakil Ketua</p>
-                        <h4 class="font-bold" x-text="config.wakil"></h4>
-                    </div>
-                </div>
-            
-                <!-- Garis -->
-                <div class="line-v h-10 mx-auto"></div>
-                <div class="line-h w-3/4 mx-auto"></div>
-            
-                <!-- Bendahara & Sekretaris -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+<!-- STRUKTUR KELAS -->
+<section id="struktur" class="py-16 bg-slate-900 text-white overflow-hidden">
+    <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-3 uppercase tracking-wider">Struktur Kelas</h2>
+        <div class="title-underline"></div>
 
-                    <div class="bg-emerald-900/60 p-5 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition text-center">
-                        <p class="text-[9px] uppercase font-bold text-emerald-300">Bendahara 1</p>
-                        <p class="text-sm font-bold" x-text="config.bendahara1"></p>
-                    </div>
+        <div class="max-w-4xl mx-auto">
+            
+            <!-- WALI KELAS -->
+            <div class="relative flex flex-col items-center">
+                <div class="bg-indigo-950/80 p-5 rounded-2xl w-full max-w-[260px] border border-indigo-400/50 shadow-[0_0_30px_rgba(129,140,248,0.4)] hover:scale-105 transition duration-300">
+                    <p class="text-[10px] font-bold uppercase mb-1 text-blue-300">Wali Kelas</p>
+                    <h4 class="text-lg md:text-xl font-bold italic">Toetik Irawati, S.Pd</h4>
+                </div>
                 
-                    <div class="bg-emerald-900/60 p-5 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition text-center">
-                        <p class="text-[9px] uppercase font-bold text-emerald-300">Bendahara 2</p>
-                        <p class="text-sm font-bold" x-text="config.bendahara2"></p>
+                <!-- Garis ke bawah -->
+                <div class="line-v h-10 md:h-12"></div>
+                <!-- Garis horizontal penghubung Ketua & Wakil -->
+                <div class="line-h w-1/2"></div>
+            </div>
+
+            <!-- KETUA & WAKIL (Responsive Row) -->
+            <div class="flex justify-center gap-4 md:gap-10 -mt-[2px]">
+                <div class="flex flex-col items-center w-1/2 max-w-[180px] md:max-w-[240px]">
+                    <div class="line-v h-8 md:h-10"></div>
+                    <div class="bg-cyan-900/80 p-4 rounded-xl border border-cyan-400/50 shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:scale-105 transition w-full">
+                        <p class="text-[9px] font-bold uppercase mb-1 text-cyan-300 tracking-widest">Ketua Kelas</p>
+                        <h4 class="text-sm md:text-base font-bold leading-tight">Hayyan Muhammad</h4>
                     </div>
-                
-                    <div class="bg-rose-950/60 p-5 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition text-center">
-                        <p class="text-[9px] uppercase font-bold text-rose-300">Sekretaris 1</p>
-                        <p class="text-sm font-bold" x-text="config.sekretaris1"></p>
-                    </div>
-                
-                    <div class="bg-rose-950/60 p-5 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition text-center">
-                        <p class="text-[9px] uppercase font-bold text-rose-300">Sekretaris 2</p>
-                        <p class="text-sm font-bold" x-text="config.sekretaris2"></p>
+                </div>
+
+                <div class="flex flex-col items-center w-1/2 max-w-[180px] md:max-w-[240px]">
+                    <div class="line-v h-8 md:h-10"></div>
+                    <div class="bg-cyan-900/80 p-4 rounded-xl border border-cyan-400/50 shadow-[0_0_25px_rgba(34,211,238,0.4)] hover:scale-105 transition w-full">
+                        <p class="text-[9px] font-bold uppercase mb-1 text-cyan-300 tracking-widest">Wakil Ketua</p>
+                        <h4 class="text-sm md:text-base font-bold leading-tight">Wisnu Haekal</h4>
                     </div>
                 </div>
             </div>
+
+            <!-- Garis Tengah Menuju Bendahara/Sekretaris -->
+            <div class="flex flex-col items-center">
+                <div class="line-v h-10 md:h-12"></div>
+                <!-- Garis Horizontal Panjang untuk 4 kolom -->
+                <div class="line-h w-[85%] md:w-[75%]"></div>
+            </div>
+
+            <!-- BENDAHARA & SEKRETARIS (Grid 2 kolom di mobile, 4 di Desktop) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 mt-[-2px] px-2 md:px-0">
+                
+                <!-- Bendahara 1 -->
+                <div class="flex flex-col items-center">
+                    <div class="line-v h-8"></div>
+                    <div class="bg-emerald-900/60 p-4 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition w-full min-h-[90px] flex flex-col justify-center">
+                        <p class="text-[8px] uppercase font-bold text-emerald-300 mb-1">Bendahara 1</p>
+                        <p class="text-[11px] md:text-sm font-bold leading-tight">Anugerah Dewi Masyitoh</p>
+                    </div>
+                </div>
+
+                <!-- Bendahara 2 -->
+                <div class="flex flex-col items-center">
+                    <div class="line-v h-8"></div>
+                    <div class="bg-emerald-900/60 p-4 rounded-xl border border-emerald-400/40 shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:scale-105 transition w-full min-h-[90px] flex flex-col justify-center">
+                        <p class="text-[8px] uppercase font-bold text-emerald-300 mb-1">Bendahara 2</p>
+                        <p class="text-[11px] md:text-sm font-bold leading-tight">Nur Layli Isna Setyowati</p>
+                    </div>
+                </div>
+
+                <!-- Sekretaris 1 -->
+                <div class="flex flex-col items-center">
+                    <div class="line-v h-8"></div>
+                    <div class="bg-rose-950/60 p-4 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition w-full min-h-[90px] flex flex-col justify-center">
+                        <p class="text-[8px] uppercase font-bold text-rose-300 mb-1">Sekretaris 1</p>
+                        <p class="text-[11px] md:text-sm font-bold leading-tight">Muhammad Fuad Hasan</p>
+                    </div>
+                </div>
+
+                <!-- Sekretaris 2 -->
+                <div class="flex flex-col items-center">
+                    <div class="line-v h-8"></div>
+                    <div class="bg-rose-950/60 p-4 rounded-xl border border-rose-400/40 shadow-[0_0_20px_rgba(251,113,133,0.3)] hover:scale-105 transition w-full min-h-[90px] flex flex-col justify-center">
+                        <p class="text-[8px] uppercase font-bold text-rose-300 mb-1">Sekretaris 2</p>
+                        <p class="text-[11px] md:text-sm font-bold leading-tight">Prisha Ayu Fhara Setiawan</p>
+                    </div>
+                </div>
+
+            </div>
         </div>
-    </section>
+    </div>
+</section>
 
     <!-- ANGGOTA KELAS -->
     <section id="anggota" class="py-32" x-data="pagination(dataAnggota, 6)">
@@ -330,7 +369,7 @@
             <h2 class="text-4xl font-bold mb-3 uppercase tracking-wider">Anggota Kelas</h2>
             <div class="title-underline"></div>
             <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-lg italic leading-relaxed text-sm md:text-base">
-                Selamat datang di XII TKJ 2 — Kelas yang penuh keberanian dan harapan. Mari ciptakan cerita terbaik kita, hari ini dan seterusnya! 🌟👟
+                Temukan daftar lengkap anggota kelas kami di sini. Dari siswa paling aktif hingga sosok pemimpin yang inspiratif, semua berperan menciptakan suasana kelas yang hidup dan penuh semangat.
             </p>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-10">
                 <template x-for="item in pagedData" :key="item.id">
@@ -352,8 +391,8 @@
                            x-text="item.nama"></p>
                     
                         <!-- USERNAME -->
-                        <p class="text-accentBlue text-[9px] sm:text-[10px] md:text-xs 
-                                  uppercase font-bold tracking-wide mt-1"
+                        <p class="text-accentBlue text-[9px] sm:text-[10px] md:text-[15px] 
+                                  lowercase font-bold tracking-wide mt-1"
                            x-text="item.username"></p>
                     </div>
                 </template>
@@ -433,57 +472,145 @@
     </section>
 
     <!-- GALLERY SECTION -->
-    <section id="gallery" class="py-32 bg-slate-900/30" x-data="pagination(dataGallery, 6)">
-        <div class="container mx-auto px-6 text-center">
-            <h2 class="text-4xl font-bold mb-3 uppercase tracking-wider">Gallery</h2>
-            <div class="title-underline"></div>
-            <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-lg italic leading-relaxed text-sm md:text-base">
-                Selamat datang di XII TKJ 2 — Kelas yang penuh keberanian dan harapan. Mari ciptakan cerita terbaik kita, hari ini dan seterusnya! 🌟👟
+<!-- Saya gunakan angka 6 agar grid 3 kolom (2 baris) selalu terisi penuh -->
+<section id="gallery" class="py-32 bg-slate-900/30" x-data="pagination(dataGallery, 6)">
+    <div class="container mx-auto px-6 text-center">
+        <h2 class="text-4xl font-bold mb-3 uppercase tracking-wider text-white">Gallery</h2>
+        <div class="title-underline mb-16"></div>
+         <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-lg italic leading-relaxed text-sm md:text-base">
+                Saksikan momen spesial dan kegiatan seru kami di sini. Setiap foto menyimpan cerita tentang kebersamaan dan semangat kelas kami.
             </p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <template x-for="(img, index) in pagedData" :key="index">
-                    <div class="aspect-video bg-slate-800 rounded-2xl overflow-hidden border border-white/5 shadow-lg group">
-                        <img :src="img" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition duration-500">
-                    </div>
-                </template>
+
+        <!-- Grid Layout: 3 Kolom sesuai screenshot -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
+            <template x-for="(img, index) in pagedData" :key="index">
+                <!-- LOGIKA: Page 1-7 Landscape, Page 8, 9, 10 jadi Portrait -->
+                <div :class="(page >= 8) 
+                    ? 'aspect-[3/4] w-full max-w-[320px] ring-4 ring-white/10' 
+                    : 'aspect-video w-full'" 
+                    class="bg-slate-800 rounded-3xl overflow-hidden shadow-2xl group transition-all duration-500">
+                    
+                    <img :src="img" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                         loading="lazy">
+                </div>
+            </template>
+        </div>
+
+        
             </div>
-            <div class="mt-20 flex justify-center items-center space-x-3">
-                <button @click="prevPage()" class="px-6 py-2 bg-white text-darkBg font-bold rounded-lg hover:bg-blue-600 hover:text-white transition">Prev</button>
-                <template x-for="p in totalPages" :key="p">
-                    <button @click="page = p" class="w-10 h-10 font-bold rounded-lg" :class="page === p ? 'bg-blue-600 text-white shadow-[0_0_15px_rgba(59,130,246,0.6)]' : 'bg-white text-darkBg'" x-text="p"></button>
-                </template>
-                <button @click="nextPage()" class="px-6 py-2 bg-white text-darkBg font-bold rounded-lg hover:bg-blue-600 hover:text-white transition">Next</button>
-            </div>
+            <!-- Pagination Controls -->
+            <div class="mt-12 md:mt-20 flex justify-center items-center gap-3">
+
+    <!-- PREV -->
+    <button @click="prevPage()" 
+        class="px-3 md:px-6 py-1.5 md:py-2 
+               text-xs md:text-base
+               bg-white text-darkBg font-bold rounded-lg 
+               hover:bg-blue-600 hover:text-white transition">
+        Prev
+    </button>
+
+    <!-- MOBILE VIEW -->
+    <div class="flex customPagination:hidden items-center text-sm font-bold text-white">
+        <span x-text="page"></span>
+        <span class="mx-1">/</span>
+        <span x-text="totalPages"></span>
+    </div>
+
+    <!-- DESKTOP VIEW -->
+    <div class="hidden customPagination:flex items-center gap-2">
+        <template x-for="p in totalPages" :key="p">
+            <button @click="page = p"
+                class="w-9 h-9 flex items-center justify-center 
+                       text-sm font-bold rounded-lg transition"
+                :class="page === p 
+                    ? 'bg-blue-600 text-white shadow-[0_0_10px_rgba(59,130,246,0.5)]' 
+                    : 'bg-white text-black'">
+                <span x-text="p"></span>
+            </button>
+        </template>
+    </div>
+
+    <!-- NEXT -->
+    <button @click="nextPage()" 
+        class="px-3 md:px-6 py-1.5 md:py-2 
+               text-xs md:text-base
+               bg-white text-darkBg font-bold rounded-lg 
+               hover:bg-blue-600 hover:text-white transition">
+        Next
+    </button>
+
+</div>
         </div>
     </section>
 
-    <!-- PRESTASI SECTION -->
-    <section id="prestasi" class="py-32" x-data="pagination(dataPrestasi, 3)">
-        <div class="container mx-auto px-6 text-center">
-            <h2 class="text-4xl font-bold mb-3 uppercase tracking-wider">Prestasi</h2>
-            <div class="title-underline"></div>
-            <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-lg italic leading-relaxed text-sm md:text-base">
-                Selamat datang di XII TKJ 2 — Kelas yang penuh keberanian dan harapan. Mari ciptakan cerita terbaik kita, hari ini dan seterusnya! 🌟👟
-            </p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-left">
-                <template x-for="item in pagedData" :key="item.judul">
-                    <div class="bg-slate-800/50 p-6 rounded-3xl border border-white/5 shadow-xl hover:border-accentBlue/40 transition">
-                        <div class="aspect-video bg-slate-700 rounded-2xl mb-6 overflow-hidden">
-                            <img :src="item.foto" class="w-full h-full object-cover opacity-60">
-                        </div>
-                        <h4 class="text-accentBlue font-bold text-xl mb-2 uppercase" x-text="item.judul"></h4>
-                        <p class="text-sm text-gray-400 italic leading-relaxed" x-text="item.deskripsi"></p>
+   <!-- PRESTASI SECTION -->
+<section id="prestasi" class="py-32" x-data="pagination(dataPrestasi, 3)">
+    <div class="container mx-auto px-6 text-center">
+        <h2 class="text-4xl font-bold mb-3 uppercase tracking-wider">Prestasi</h2>
+        <div class="title-underline"></div>
+        <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-lg italic leading-relaxed text-sm md:text-base">
+            Kami bangga dengan prestasi kami! Di sini, kamu bisa melihat berbagai pencapaian kelas XII TKJ 2 dalam bidang akademik, olahraga, seni, dan lainnya. Semua prestasi ini adalah bentuk kerja keras, kerjasama, dan dedikasi kami untuk terus menjadi lebih baik setiap hari! 🏆✨
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-left">
+            <template x-for="item in pagedData" :key="item.judul">
+                <div class="bg-slate-800/50 p-6 rounded-3xl border border-white/5 shadow-xl hover:border-accentBlue/40 transition flex flex-col">
+                    <!-- Logika Portrait di Halaman 4 -->
+                    <div :class="page === 4 ? 'aspect-[3/4] max-w-[280px] mx-auto' : 'aspect-video'" 
+                         class="w-full bg-slate-700 rounded-2xl mb-6 overflow-hidden">
+                        <img :src="item.foto" class="w-full h-full object-cover opacity-80">
                     </div>
-                </template>
-            </div>
-            <div class="mt-20 flex justify-center items-center space-x-3">
-                <button @click="prevPage()" class="px-6 py-2 bg-white text-darkBg font-bold rounded-lg hover:bg-blue-600 hover:text-white transition">Prev</button>
-                <template x-for="p in totalPages" :key="p">
-                    <button @click="page = p" class="w-10 h-10 font-bold rounded-lg" :class="page === p ? 'bg-blue-600 text-white shadow-[0_0_15px_rgba(59,130,246,0.6)]' : 'bg-white text-darkBg'" x-text="p"></button>
-                </template>
-                <button @click="nextPage()" class="px-6 py-2 bg-white text-darkBg font-bold rounded-lg hover:bg-blue-600 hover:text-white transition">Next</button>
-            </div>
+                    <h4 class="text-accentBlue font-bold text-xl mb-2 uppercase" x-text="item.judul"></h4>
+                    <p class="text-sm text-gray-400 italic leading-relaxed" x-text="item.deskripsi"></p>
+                </div>
+            </template>
         </div>
+            <!-- Pagination Controls -->
+            <div class="mt-12 md:mt-20 flex justify-center items-center gap-3">
+
+    <!-- PREV -->
+    <button @click="prevPage()" 
+        class="px-3 md:px-6 py-1.5 md:py-2 
+               text-xs md:text-base
+               bg-white text-darkBg font-bold rounded-lg 
+               hover:bg-blue-600 hover:text-white transition">
+        Prev
+    </button>
+
+    <!-- MOBILE VIEW -->
+    <div class="flex customPagination:hidden items-center text-sm font-bold text-white">
+        <span x-text="page"></span>
+        <span class="mx-1">/</span>
+        <span x-text="totalPages"></span>
+    </div>
+
+    <!-- DESKTOP VIEW -->
+    <div class="hidden customPagination:flex items-center gap-2">
+        <template x-for="p in totalPages" :key="p">
+            <button @click="page = p"
+                class="w-9 h-9 flex items-center justify-center 
+                       text-sm font-bold rounded-lg transition"
+                :class="page === p 
+                    ? 'bg-blue-600 text-white shadow-[0_0_10px_rgba(59,130,246,0.5)]' 
+                    : 'bg-white text-black'">
+                <span x-text="p"></span>
+            </button>
+        </template>
+    </div>
+
+    <!-- NEXT -->
+    <button @click="nextPage()" 
+        class="px-3 md:px-6 py-1.5 md:py-2 
+               text-xs md:text-base
+               bg-white text-darkBg font-bold rounded-lg 
+               hover:bg-blue-600 hover:text-white transition">
+        Next
+    </button>
+
+</div>
+        </div>
+
     </section>
 
     <!-- FOOTER -->
@@ -522,24 +649,47 @@
             </div>
 
             <!-- Column 4: Created By -->
+            <!-- Column 4: Created By -->
+<div>
+    <h3 class="font-bold text-xl mb-8 border-b-2 border-accentBlue/40 pb-2 w-fit uppercase tracking-wider">Created By</h3>
+    <div class="space-y-6">
+        <!-- Developer 1 -->
+        <div class="flex items-center space-x-4 group">
+            <a href="https://instagram.com/mfrzn0_0" target="_blank" 
+               class="w-12 h-12 bg-blue-900/20 border border-blue-500/30 text-accentBlue flex items-center justify-center rounded-2xl font-bold hover:bg-accentBlue hover:text-white hover:shadow-[0_0_20px_rgba(59,130,246,0.8)] transition-all duration-300">
+               F
+            </a>
             <div>
-                <h3 class="font-bold text-xl mb-8 border-b-2 border-accentBlue/40 pb-2 w-fit uppercase tracking-wider">Created By</h3>
-                <div class="space-y-6">
-                    <div class="flex items-center space-x-4 group cursor-pointer">
-                        <div class="w-12 h-12 bg-blue-900/20 border border-blue-500/30 text-accentBlue flex items-center justify-center rounded-2xl font-bold group-hover:bg-accentBlue group-hover:text-white group-hover:shadow-[0_0_20px_rgba(59,130,246,0.8)] transition-all duration-300">F</div>
-                        <div><p class="text-sm font-bold">Muhammad Farras Razan</p><p class="text-[10px] text-gray-600 font-bold uppercase tracking-widest">Lead Developer</p></div>
-                    </div>
-                    <div class="flex items-center space-x-4 group cursor-pointer">
-                        <div class="w-12 h-12 bg-blue-900/20 border border-blue-500/30 text-accentBlue flex items-center justify-center rounded-2xl font-bold group-hover:bg-accentBlue group-hover:text-white group-hover:shadow-[0_0_20px_rgba(59,130,246,0.8)] transition-all duration-300">R</div>
-                        <div><p class="text-sm font-bold">Muhammad Rifki Fahrizal</p><p class="text-[10px] text-gray-600 font-bold uppercase tracking-widest">UI/UX Designer</p></div>
-                    </div>
-                    <div class="flex items-center space-x-4 group cursor-pointer">
-                        <div class="w-12 h-12 bg-blue-900/20 border border-blue-500/30 text-accentBlue flex items-center justify-center rounded-2xl font-bold group-hover:bg-accentBlue group-hover:text-white group-hover:shadow-[0_0_20px_rgba(59,130,246,0.8)] transition-all duration-300">N</div>
-                        <div><p class="text-sm font-bold">Nando Fadlikal Kamal</p><p class="text-[10px] text-gray-600 font-bold uppercase tracking-widest">Lead Developer</p></div>
-                    </div>
-                </div>
+                <p class="text-sm font-bold">Muhammad Farras Razan</p>
+                <p class="text-[10px] text-gray-600 font-bold uppercase tracking-widest">Lead Developer</p>
             </div>
         </div>
+
+        <!-- Developer 2 -->
+        <div class="flex items-center space-x-4 group">
+            <a href="https://instagram.com/_rifkii.f" target="_blank" 
+               class="w-12 h-12 bg-blue-900/20 border border-blue-500/30 text-accentBlue flex items-center justify-center rounded-2xl font-bold hover:bg-accentBlue hover:text-white hover:shadow-[0_0_20px_rgba(59,130,246,0.8)] transition-all duration-300">
+               R
+            </a>
+            <div>
+                <p class="text-sm font-bold">Muhammad Rifki Fahrizal</p>
+                <p class="text-[10px] text-gray-600 font-bold uppercase tracking-widest">UI/UX Designer</p>
+            </div>
+        </div>
+
+        <!-- Developer 3 -->
+        <div class="flex items-center space-x-4 group">
+            <a href="https://instagram.com/nndofadlikal" target="_blank" 
+               class="w-12 h-12 bg-blue-900/20 border border-blue-500/30 text-accentBlue flex items-center justify-center rounded-2xl font-bold hover:bg-accentBlue hover:text-white hover:shadow-[0_0_20px_rgba(59,130,246,0.8)] transition-all duration-300">
+               N
+            </a>
+            <div>
+                <p class="text-sm font-bold">Nando Fadlikal Kamal</p>
+                <p class="text-[10px] text-gray-600 font-bold uppercase tracking-widest">Lead Developer</p>
+            </div>
+        </div>
+    </div>
+</div>
 
         <div class="text-center mt-24 pt-12 border-t border-white/5 text-[10px] text-gray-600 font-bold uppercase tracking-[0.4em]">
             © 2026 <span class="brand-glow">LASTTTERO OFFICIAL</span> . BUILT WITH <span class="text-rose-500">❤️</span> FOR XII TKJ 2
@@ -570,13 +720,16 @@
             // ==========================================
 
             config: {
+                // 0. INPUT LOGO (Tambahkan baris ini)
+                logoUrl: 'logo smk 3.png', // Ganti dengan path logo Anda (misal: logo.png)
+                
                 // 1. INPUT FOTO BACKGROUND (HOME & TENTANG)
-                bgHome: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4',
-                bgStats: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f',
+                bgHome: 'background/BG2.JPG',
+                bgStats: 'background/BG1.jpg',
                 
                 // 2. DATA STRUKTUR (tidak bekerja)
                 totalSiswa: 36, totalCowok: 26, totalCewek: 10,
-                waliKelas: "Toetik irawati, S.Pd", ketua: "Hayyan Muhammad", wakil: "Wisnu Haekal",
+                waliKelas: "Toetik Irawati, S.Pd", ketua: "Hayyan Muhammad", wakil: "Wisnu Haekal",
                 bendahara1: "Anugerah Dewi Masyitoh", bendahara2: "Nur Layli Isna Setyowati", sekretaris1: "Muhammad Fuad Hasan", sekretaris2: "Prisha Ayu Fhara Setiawan",
                 alamatFull: "Jl. K. S. Tubun No.3, RT.01/RW.02, Demaan, Kec. Jepara, Kabupaten Jepara",
                 
@@ -585,79 +738,79 @@
                     instagram: "https://instagram.com/tkj2", 
                     spotify: "https://spotify.com", 
                     tiktok: "https://tiktok.com",
-                    igCardBg: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=1974",
-                    spotifyCardBg: "https://images.unsplash.com/photo-1614680376593-902f74cf0d41?q=80&w=1974",
-                    tiktokCardBg: "https://images.unsplash.com/photo-1596558450268-9c27524baaf7?q=80&w=2070"
+                    igCardBg: "background/BG3.png",
+                    spotifyCardBg: "background/BG5.png",
+                    tiktokCardBg: "background/BG4.png"
                 }
             },
 
             // 4. DATA ANGGOTA (36 Slot)
-            dataAnggota: [
-                { id: 1, nama: "Adwitya Rajendra Putra", username: "@adwitiya", quote: "Teruslah belajar sampai laptopmu error.", foto: "students/IMG_5083.JPG" },
-                { id: 2, nama: "Ahmad Rifai", username: "@syahrul", quote: "Coding adalah seni", foto: "students/IMG_5090.JPG" },
-                { id: 3, nama: "Anandiza Lenka Fausta", username: "@sukardih", quote: "Stay humble, stay hungry.", foto: "students/IMG_5093.JPG" },
-                { id: 4, nama: "Anugrah Dewi Masyitoh", username: "@user4", quote: "Quotes di sini", foto: "students/IMG_5097.JPG" },
-                { id: 5, nama: "Arkananta Weka Abhipraya", username: "@user5", quote: "Quotes di sini", foto: "students/IMG_5102.JPG" },
-                { id: 6, nama: "Audina Syaqinaku Tiara", username: "@user6", quote: "Quotes di sini", foto: "students/IMG_5105.JPG" },
-                { id: 7, nama: "Azril Khayru Naja", username: "@user7", quote: "Quotes di sini", foto: "students/IMG_5112.JPG" },
-                { id: 8, nama: "Chika Andharu Widiyanto", username: "@user8", quote: "Quotes di sini", foto: "students/IMG_5114.JPG" },
-                { id: 9, nama: "Devani Lukman Assyarofi", username: "@user9", quote: "Quotes di sini", foto: "students/IMG_5121.JPG" },
-                { id: 10, nama: "Dzakiyah Rafifah Artanti", username: "@user10", quote: "Quotes di sini", foto: "students/IMG_5127.JPG" },
-                { id: 11, nama: "Firnando Kristian", username: "@user11", quote: "Quotes di sini", foto: "students/IMG_5129.JPG" },
-                { id: 12, nama: "Hayyan Muhammad", username: "@user12", quote: "Quotes di sini", foto: "students/IMG_5134.JPG" },
-                { id: 13, nama: "Lunetta Lam'a Aileen", username: "@user13", quote: "Quotes di sini", foto: "students/IMG_5139.JPG" },
-                { id: 14, nama: "Miqdad Azizan Nasaha", username: "@user14", quote: "Quotes di sini", foto: "students/IMG_5145.JPG" },
-                { id: 15, nama: "Mochammad Tsaqif Asy-Syakur", username: "@user15", quote: "Quotes di sini", foto: "students/IMG_5150.JPG" },
-                { id: 16, nama: "Muhammad Al Himni Rusdi", username: "@user16", quote: "Quotes di sini", foto: "students/IMG_5155.JPG" },
-                { id: 17, nama: "Muhammad Cholil Fahrudin Setianto", username: "@user17", quote: "Quotes di sini", foto: "students/IMG_5161.JPG" },
-                { id: 18, nama: "Muhammad Farras Razan", username: "@user18", quote: "Quotes di sini", foto: "students/IMG_5167.JPG" },
-                { id: 19, nama: "Muhammad Fuad Hasan", username: "@user19", quote: "Quotes di sini", foto: "students/IMG_5171.JPG" },
-                { id: 20, nama: "Muhammad Habbie Sahada", username: "@user20", quote: "Quotes di sini", foto: "students/IMG_5179.JPG" },
-                { id: 21, nama: "Muhammad Joan Aditya Akbar", username: "@user21", quote: "Quotes di sini", foto: "students/IMG_5182.JPG" },
-                { id: 22, nama: "Muhammad Khai'zun Niamil Akbar", username: "@user22", quote: "Quotes di sini", foto: "students/IMG_5187.JPG" },
-                { id: 23, nama: "Muhammad Rifki Fahrizal", username: "@user23", quote: "Quotes di sini", foto: "students/IMG_5195.JPG" },
-                { id: 24, nama: "Muhammad Syamsul Huda", username: "@user24", quote: "Quotes di sini", foto: "students/IMG_5197.JPG" },
-                { id: 25, nama: "Nando Fadlikal Kamal", username: "@user25", quote: "Quotes di sini", foto: "students/IMG_5201.JPG" },
-                { id: 26, nama: "Nur Layli Isna Setyowati", username: "@user26", quote: "Quotes di sini", foto: "students/IMG_5205.JPG" },
-                { id: 27, nama: "Oryza S. Sugih Pratama", username: "@user27", quote: "Quotes di sini", foto: "students/IMG_5210.JPG" },
-                { id: 28, nama: "Prisha Ayu Fhara Setiawan", username: "@user28", quote: "Quotes di sini", foto: "students/IMG_5214.JPG" },
-                { id: 29, nama: "Rachis Fahri Albar", username: "@user29", quote: "Quotes di sini", foto: "students/IMG_5221.JPG" },
-                { id: 30, nama: "Rafika Nur Maresonia", username: "@user30", quote: "Quotes di sini", foto: "students/IMG_5225.JPG" },
-                { id: 31, nama: "Raihan Maula Muhammad", username: "@user31", quote: "Quotes di sini", foto: "students/IMG_5229.JPG" },
-                { id: 32, nama: "Risnandi Ahmad", username: "@user32", quote: "Quotes di sini", foto: "students/IMG_5235.JPG" },
-                { id: 33, nama: "Salma Khoirotunhisan", username: "@user33", quote: "Quotes di sini", foto: "students/IMG_5239.JPG" },
-                { id: 34, nama: "Tomi Arga Saputra", username: "@user34", quote: "Quotes di sini", foto: "students/IMG_5243.JPG" },
-                { id: 35, nama: "Viq Caula Anatasya", username: "@user35", quote: "Quotes di sini", foto: "students/IMG_5248.JPG" },
-                { id: 36, nama: "Wisnu Haekal", username: "@user36", quote: "Quotes di sini", foto: "students/IMG_5253.JPG" }
+             dataAnggota: [
+                { id: 1, nama: "Adwitya Rajendra Putra", username: "@putraadwitiya", quote: "Teruslah belajar sampai laptopmu error.", foto: "students/IMG_5083.JPG" },
+                { id: 2, nama: "Ahmad Rifai", username: "@gendon_ajh", quote: "Coding adalah seni", foto: "students/IMG_5090.JPG" },
+                { id: 3, nama: "Anandiza Lenka Fausta", username: "@anandizaanandiza", quote: "Stay humble, stay hungry.", foto: "students/IMG_5093.JPG" },
+                { id: 4, nama: "Anugrah Dewi Masyitoh", username: "@dew_msyt", quote: "Quotes di sini", foto: "students/IMG_5097.JPG" },
+                { id: 5, nama: "Arkananta Weka Abhipraya", username: "@arkananta_praya", quote: "Quotes di sini", foto: "students/IMG_5102.JPG" },
+                { id: 6, nama: "Audina Syaqinaku Tiara", username: "@tiaraaudina3", quote: "Quotes di sini", foto: "students/IMG_5105.JPG" },
+                { id: 7, nama: "Azril Khayru Naja", username: "@xazrilz", quote: "Quotes di sini", foto: "students/IMG_5112.JPG" },
+                { id: 8, nama: "Chika Andharu Widiyanto", username: "@chikaaw_", quote: "Quotes di sini", foto: "students/IMG_5114.JPG" },
+                { id: 9, nama: "Devani Lukman Assyarofi", username: "@lkmn_syrf", quote: "Quotes di sini", foto: "students/IMG_5121.JPG" },
+                { id: 10, nama: "Dzakiyah Rafifah Artanti", username: "@kiaaaur", quote: "Quotes di sini", foto: "students/IMG_5127.JPG" },
+                { id: 11, nama: "Firnando Kristian", username: "@frnan.do4", quote: "Quotes di sini", foto: "students/IMG_5129.JPG" },
+                { id: 12, nama: "Hayyan Muhammad", username: "@hayynn_", quote: "Quotes di sini", foto: "students/IMG_5134.JPG" },
+                { id: 13, nama: "Lunetta Lam'a Aileen", username: "@lunetta_lulaa", quote: "Quotes di sini", foto: "students/IMG_5139.JPG" },
+                { id: 14, nama: "Miqdad Azizan Nasaha", username: "@miqddnsha", quote: "Quotes di sini", foto: "students/IMG_5145.JPG" },
+                { id: 15, nama: "Mochammad Tsaqif Asy-Syakur", username: "@mocha_010", quote: "Quotes di sini", foto: "students/IMG_5150.JPG" },
+                { id: 16, nama: "Muhammad Al Himni Rusdi", username: "@al.hmnii_", quote: "Quotes di sini", foto: "students/IMG_5155.JPG" },
+                { id: 17, nama: "Muhammad Cholil Fahrudin Setianto", username: "@kolell_", quote: "Quotes di sini", foto: "students/IMG_5161.JPG" },
+                { id: 18, nama: "Muhammad Farras Razan", username: "@mfrzn0_0", quote: "Quotes di sini", foto: "students/IMG_5167.JPG" },
+                { id: 19, nama: "Muhammad Fuad Hasan", username: "@fuadhsa_", quote: "Quotes di sini", foto: "students/IMG_5171.JPG" },
+                { id: 20, nama: "Muhammad Habbie Sahada", username: "@habmzennn", quote: "Quotes di sini", foto: "students/IMG_5179.JPG" },
+                { id: 21, nama: "Muhammad Joan Aditya Akbar", username: "@aditya_joan", quote: "Quotes di sini", foto: "students/IMG_5182.JPG" },
+                { id: 22, nama: "Muhammad Khai'zun Niamil Akbar", username: "@khaizun_niam", quote: "Quotes di sini", foto: "students/IMG_5187.JPG" },
+                { id: 23, nama: "Muhammad Rifki Fahrizal", username: "@_rifkii.f", quote: "Quotes di sini", foto: "students/IMG_5195.JPG" },
+                { id: 24, nama: "Muhammad Syamsul Huda", username: "@symm.l", quote: "Quotes di sini", foto: "students/IMG_5197.JPG" },
+                { id: 25, nama: "Nando Fadlikal Kamal", username: "@nndofadlikal", quote: "Quotes di sini", foto: "students/IMG_5201.JPG" },
+                { id: 26, nama: "Nur Layli Isna Setyowati", username: "@na.snaa_", quote: "Quotes di sini", foto: "students/IMG_5205.JPG" },
+                { id: 27, nama: "Oryza S. Sugih Pratama", username: "@yza", quote: "Quotes di sini", foto: "students/IMG_5210.JPG" },
+                { id: 28, nama: "Prisha Ayu Fhara Setiawan", username: "@prishafhara", quote: "Quotes di sini", foto: "students/IMG_5214.JPG" },
+                { id: 29, nama: "Rachis Fahri Albar", username: "@racisfhry", quote: "Quotes di sini", foto: "students/IMG_5221.JPG" },
+                { id: 30, nama: "Rafika Nur Maresonia", username: "@rffikaa_", quote: "Quotes di sini", foto: "students/IMG_5225.JPG" },
+                { id: 31, nama: "Raihan Maula Muhammad", username: "@reehnn_", quote: "Quotes di sini", foto: "students/IMG_5229.JPG" },
+                { id: 32, nama: "Risnandi Ahmad", username: "@ra._nandi", quote: "Quotes di sini", foto: "students/IMG_5235.JPG" },
+                { id: 33, nama: "Salma Khoirotunhisan", username: "@salmahisann", quote: "Quotes di sini", foto: "students/IMG_5239.JPG" },
+                { id: 34, nama: "Tomi Arga Saputra", username: "@argasaputra_10", quote: "Quotes di sini", foto: "students/IMG_5243.JPG" },
+                { id: 35, nama: "Viq Caula Anatasya", username: "@caulaana", quote: "Quotes di sini", foto: "students/IMG_5248.JPG" },
+                { id: 36, nama: "Wisnu Haekal", username: "@wsnuhaekal", quote: "Quotes di sini", foto: "students/IMG_5253.JPG" }
             ],
 
             // 5. DATA GALLERY (45 Foto)
             dataGallery: [
-                "foto1.jpg", "foto2.jpg", "foto3.jpg", "foto4.jpg", "foto5.jpg", "foto6.jpg", "foto7.jpg", "foto8.jpg", "foto9.jpg",
-                "foto10.jpg", "foto11.jpg", "foto12.jpg", "foto13.jpg", "foto14.jpg", "foto15.jpg", "foto16.jpg", "foto17.jpg", "foto18.jpg",
-                "foto19.jpg", "foto20.jpg", "foto21.jpg", "foto22.jpg", "foto23.jpg", "foto24.jpg", "foto25.jpg", "foto26.jpg", "foto27.jpg",
-                "foto28.jpg", "foto29.jpg", "foto30.jpg", "foto31.jpg", "foto32.jpg", "foto33.jpg", "foto34.jpg", "foto35.jpg", "foto36.jpg",
-                "foto37.jpg", "foto38.jpg", "foto39.jpg", "foto40.jpg", "foto41.jpg", "foto42.jpg", "foto43.jpg", "foto44.jpg", "foto45.jpg"
+                "galeri/1.jpeg", "galeri/2.jpg", "galeri/3.jpeg", "galeri/4.jpg", "galeri/5.jpeg", "galeri/6.jpg", "galeri/7.jpg", "galeri/8.jpg", "galeri/9.jpeg",
+                "galeri/10.jpg", "galeri/11.jpg", "galeri/12.JPG", "galeri/13.jpeg", "galeri/14.jpg", "galeri/15.jpeg", "galeri/16.jpg", "galeri/17.jpg", "galeri/18.jpeg",
+                "galeri/19.jpeg", "galeri/20.jpeg", "galeri/21.jpg", "galeri/24.jpg", "galeri/23.JPG", "galeri/22.jpg", "galeri/25.jpeg", "galeri/26.jpeg", "galeri/27.jpeg",
+                "galeri/28.jpg", "galeri/29.jpg", "galeri/30.jpg", "galeri/31.jpeg", "galeri/32.jpg", "galeri/33.jpg", "galeri/36.jpeg", "galeri/40.jpg", "galeri/43.jpg",
+                "galeri/35.JPG", "galeri/37.JPG", "galeri/34.jpg", "galeri/39.jpg", "galeri/38.jpg", "galeri/42.jpg", "galeri/P4.jpg", "galeri/P3.jpg", "galeri/P5.jpg",
             ],
 
-            // 6. DATA PRESTASI (15 Slot)
-            dataPrestasi: [
-                { judul: "Juara 1 LKS TKJ", deskripsi: "Meraih juara 1 dalam lomba kompetensi siswa bidang IT networking.", foto: "prestasi1.jpg" },
-                { judul: "Juara 2 Futsal", deskripsi: "Turnamen olahraga sekolah tingkat XII.", foto: "prestasi2.jpg" },
-                { judul: "Juara 3 Basket", deskripsi: "Turnamen olahraga sekolah tingkat XII.", foto: "prestasi3.jpg" },
-                { judul: "Juara 1 Kebersihan", deskripsi: "Kelas terbersih periode semester ganjil.", foto: "prestasi4.jpg" },
-                { judul: "Prestasi 5", deskripsi: "Deskripsi di sini", foto: "p5.jpg" },
-                { judul: "Prestasi 6", deskripsi: "Deskripsi di sini", foto: "p6.jpg" },
-                { judul: "Prestasi 7", deskripsi: "Deskripsi di sini", foto: "p7.jpg" },
-                { judul: "Prestasi 8", deskripsi: "Deskripsi di sini", foto: "p8.jpg" },
-                { judul: "Prestasi 9", deskripsi: "Deskripsi di sini", foto: "p9.jpg" },
-                { judul: "Prestasi 10", deskripsi: "Deskripsi di sini", foto: "p10.jpg" },
-                { judul: "Prestasi 11", deskripsi: "Deskripsi di sini", foto: "p11.jpg" },
-                { judul: "Prestasi 12", deskripsi: "Deskripsi di sini", foto: "p12.jpg" },
-                { judul: "Prestasi 13", deskripsi: "Deskripsi di sini", foto: "p13.jpg" },
-                { judul: "Prestasi 14", deskripsi: "Deskripsi di sini", foto: "p14.jpg" },
-                { judul: "Prestasi 15", deskripsi: "Deskripsi di sini", foto: "p15.jpg" }
-            ]
+            // 6. DATA PRESTASI (13 Slot)
+dataPrestasi: [
+    { judul: "Juara 1 Lomba Futsal (HUT RI ke-78)", deskripsi: "Mengawali perjalanan di Kelas X (X TJKT 2), kelas ini langsung menunjukkan dominasinya di bidang olahraga dengan meraih Juara 1 Lomba Futsal pada peringatan HUT RI ke-78. Prestasi awal ini menjadi pondasi semangat juara bagi kelas XII TKJ 2 untuk terus berprestasi di tahun-tahun berikutnya.", foto: "prestasi/P10.png" },
+    { judul: "Juara 2 Drama Musikal (GELORA)", deskripsi: "Saat menduduki bangku Kelas X, kelas ini sukses meraih Juara 2 dalam ajang GELORA (Gebyar Lomba Skagara) cabang Drama Musikal. Melalui perpaduan seni peran dan musik yang harmonis, para siswa berhasil menyampaikan pesan moral yang kuat di atas panggung, mencerminkan kreativitas tanpa batas.", foto: "prestasi/P11.jpg" },
+    { judul: "Juara Harapan 1 Fashion Show (AKRESI V)", deskripsi: "Melalui pesona dan karisma dalam balutan busana bertema futuristik di ajang bergengsi AKRESI V, perwakilan X TKJ 2 menunjukkan sisi elegan dan karismatiknya. Keberhasilan meraih Juara Harapan 1 Fashion Show membuktikan keberanian siswa untuk melampaui batas zona nyaman dan tampil memukau dengan penuh percaya diri di bawah sorotan lampu panggung.", foto: "prestasi/P22.jpeg" },
+    { judul: "Juara 2 Tournament Mini Futsal (ASC)", deskripsi: "Mewakili nama baik sekolah di tingkat regional, tim futsal X TKJ 2 berhasil meraih posisi Runner-up (Juara 2) dalam Tournament Mini Futsal SMA/SMK/MA yang diselenggarakan oleh Asia Sport Center (ASC). Dedikasi dalam latihan dan disiplin tinggi menjadi kunci utama pencapaian membanggakan ini.", foto: "prestasi/P12.jpeg" },
+    { judul: "Juara Lomba Keluwesan (Hari Kartini)", deskripsi: "Menapaki jejak inspirasi sang pelopor emansipasi, perwakilan X TKJ 2 tampil memukau dan penuh penghayatan dalam ajang Lomba Keluwesan bertajuk 'Romantisme R.A. Kartini'.", foto: "prestasi/P13.jpeg" },
+    { judul: "Juara 3 Futsal (AKRESI VI)", deskripsi: "Pada kompetisi AKRESI VI (Ajang Kreativitas Siswa), tim futsal kelas XI TKJ 2 menunjukkan semangat juang yang tinggi hingga berhasil mengamankan gelar Juara 3. Meskipun persaingan antar kelas sangat ketat, mental juara dan dukungan dari seluruh warga kelas berhasil membawa pulang trofi kemenangan.", foto: "prestasi/P14.jpeg" },
+    { judul: "Juara 3 Estafet Air (Semarak HUT RI Ke-79)", deskripsi: "Mengandalkan ketangkasan dan konsentrasi tinggi, saat di bangku kelas XI berhasil mengamankan gelar Juara 3 Estafet Air. Kemenangan ini merupakan buah dari koordinasi yang apik dan aliran semangat kebersamaan yang tak terputus antar anggota tim.", foto: "prestasi/P15.JPG" },
+    { judul: "Juara 1 Handball (AKRESI VII)", deskripsi: "Pada ajang AKRESI VII, kelas XII TKJ 2 berhasil menorehkan prestasi gemilang dengan meraih Juara 1 dalam cabang olahraga Handball. Prestasi ini membuktikan ketangguhan fisik, strategi yang matang, serta kekompakan tim yang luar biasa. Kemenangan ini menjadi salah satu kado terindah di tahun terakhir masa sekolah.", foto: "prestasi/P16.jpeg" },
+    { judul: "Juara 3 Penampilan Terbaik (Skagara Mlaku-Mlaku 2025)", deskripsi: "Kekompakan dan sinergi XII TKJ 2 terpancar nyata dalam kegiatan Skagara Mlaku-Mlaku. Dengan semangat kebersamaan dan atribut yang ikonik, kelas kami dianugerahi sebagai Juara 3 Penampilan Terbaik, mencerminkan soliditas yang tak tergoyahkan dalam setiap langkah.", foto: "prestasi/P17.jpeg" },
+    // Item 10, 11, 12 akan muncul di Page 4 sebagai Portrait
+    { judul: "Juara 3 Estafet Kardus (Semarak HUT RI Ke-79)", deskripsi: "Strategi dan keseimbangan menjadi kunci utama saat XI TKJ 2 meraih Juara 3 Estafet Kardus. Prestasi ini melambangkan perjalanan kelas yang penuh perjuangan bahu-membahu, di mana setiap langkah kecil diambil dengan penuh perhitungan untuk mencapai tujuan bersama.", foto: "prestasi/P18.jpg" },
+    { judul: "Juara 1 Skagara Got Talent", deskripsi: "Menampilkan harmoni talenta yang memukau, perwakilan XII TKJ 2 berhasil menorehkan tinta emas sebagai Juara 1 dalam ajang Skagara Got Talent. Prestasi ini menjadi bukti nyata bahwa di balik ketangkasan teknologi, tersimpan jiwa seni dan kepercayaan diri yang luar biasa untuk menguasai panggung ekspresi.", foto: "prestasi/P19.jpeg" },
+    { judul: "Juara 2 Poster (Semarak HUT RI Ke-80)", deskripsi: "Melalui perpaduan estetika visual dan pesan patriotisme, perwakilan kelas XII TKJ 2 sukses meraih Juara 2 Lomba Desain Poster. Karya ini merupakan manifestasi kreativitas digital siswa dalam memaknai kemerdekaan melalui garis dan warna yang sarat akan makna.", foto: "prestasi/P21.jpg" },
+    // Item 13 muncul di Page 5
+    { judul: "Trofi Terlalu Banyak, Slot Terlalu Sedikit", deskripsi: "Koleksi Piala & Piagam XII TKJ 2 sudah terlalu penuh untuk dipajang satu-satu. Dari lapangan hijau, panggung fashion, hingga arena digital, semua sudah kami taklukkan. Maaf ya kalau nggak semua prestasi kebagian tempat di sini, soalnya kita memang hobi banget borong juara!", foto: "prestasi/P21.jpeg" }
+]
         }));
 
         // Pagination Logic (TETAP SAMA)
