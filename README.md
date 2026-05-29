@@ -1,10 +1,3 @@
-Sangat cocok! Deskripsi tersebut adalah fondasi yang bagus untuk sebuah
-README.md di GitHub. Namun, untuk GitHub, formatnya perlu disesuaikan sedikit
-agar lebih "pro" dengan menggunakan Markdown, menambahkan badges, dan instruksi
-instalasi.
-
-Berikut adalah draf README.md yang sudah saya optimalkan untuk repositori GitHub
-kamu:
 
 # LASTTTERO - XII TKJ 2 Official Website 🚀
 
