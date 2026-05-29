@@ -1,3 +1,11 @@
+Sangat cocok! Deskripsi tersebut adalah fondasi yang bagus untuk sebuah
+README.md di GitHub. Namun, untuk GitHub, formatnya perlu disesuaikan sedikit
+agar lebih "pro" dengan menggunakan Markdown, menambahkan badges, dan instruksi
+instalasi.
+
+Berikut adalah draf README.md yang sudah saya optimalkan untuk repositori GitHub
+kamu:
+
 # LASTTTERO - XII TKJ 2 Official Website 🚀
 
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
@@ -32,3 +40,41 @@ Website profil resmi kelas **XII TKJ 2 (LASTTTERO)**. Platform ini dirancang seb
 ├── students/           # Foto profil anggota kelas
 ├── galeri/             # Dokumentasi kegiatan
 └── prestasi/           # Foto piala dan piagam
+
+🚀 Cara Menjalankan
+
+1.  Clone Repositori
+    git clone https://github.com/username-kamu/lastttero-web.git
+2.  Buka File Cukup buka file index.html di browser pilihan Anda (Chrome, Edge,
+    Firefox). Tidak diperlukan server lokal atau instalasi tambahan karena
+    menggunakan CDN.
+
+👨‍💻 Tim Pengembang
+
+Website ini didevelop oleh tim kreatif XII TKJ 2:
+
+| Nama                        | Peran          |
+| --------------------------- | -------------- |
+| **Muhammad Farras Razan**   | Lead Developer |
+| **Muhammad Rifki Fahrizal** | UI/UX Designer |
+| **Nando Fadlikal Kamal**    | Lead Developer |
+
+💡 Inspirasi
+
+Desain ini mengusung estetika Cyberpunk & Tech yang mencerminkan identitas
+jurusan Teknik Komputer dan Jaringan. Fokus utama adalah pada interaktivitas dan
+kemudahan akses informasi bagi para siswa dan alumni.
+
+Built with ❤️ by LASTTTERO Team.
+
+
+---
+
+### Tips Tambahan agar README kamu lebih menarik di GitHub:
+
+1.  **Tambahkan Screenshot:** Jangan lupa masukkan folder `screenshots` di repo kamu dan tampilkan gambarnya di README. Orang lebih suka melihat visual sebelum melihat kode.
+    *   Contoh: `![Preview Website](./screenshots/preview.png)`
+2.  **Gunakan GitHub Pages:** Karena website ini hanya menggunakan HTML/JS statis, kamu bisa mengaktifkan **GitHub Pages** di menu *Settings* repositori. Setelah aktif, tambahkan link websitenya di bagian "About" di sebelah kanan halaman GitHub kamu.
+3.  **License:** Jika ingin orang lain boleh memakai kodenya, tambahkan file `LICENSE` (biasanya MIT License).
+
+Apakah ada bagian dari fitur atau tim yang ingin kamu tambahkan lagi?
