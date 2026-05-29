@@ -1,4 +1,6 @@
 
+
+
 # LASTTTERO - XII TKJ 2 Official Website 🚀
 
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
@@ -27,14 +29,15 @@ Website profil resmi kelas **XII TKJ 2 (LASTTTERO)**. Platform ini dirancang seb
 
 ## 📂 Struktur Proyek
 
-```text
+``` text
 ├── index.html          # File utama website
 ├── background/         # Aset gambar latar belakang
 ├── students/           # Foto profil anggota kelas
 ├── galeri/             # Dokumentasi kegiatan
 └── prestasi/           # Foto piala dan piagam
+```
 
-🚀 Cara Menjalankan
+## 🚀 Cara Menjalankan
 
 1.  Clone Repositori
     git clone https://github.com/username-kamu/lastttero-web.git
@@ -42,7 +45,7 @@ Website profil resmi kelas **XII TKJ 2 (LASTTTERO)**. Platform ini dirancang seb
     Firefox). Tidak diperlukan server lokal atau instalasi tambahan karena
     menggunakan CDN.
 
-👨‍💻 Tim Pengembang
+## 👨‍💻 Tim Pengembang
 
 Website ini didevelop oleh tim kreatif XII TKJ 2:
 
@@ -52,7 +55,7 @@ Website ini didevelop oleh tim kreatif XII TKJ 2:
 | **Muhammad Rifki Fahrizal** | UI/UX Designer |
 | **Nando Fadlikal Kamal**    | Lead Developer |
 
-💡 Inspirasi
+## 💡 Inspirasi
 
 Desain ini mengusung estetika Cyberpunk & Tech yang mencerminkan identitas
 jurusan Teknik Komputer dan Jaringan. Fokus utama adalah pada interaktivitas dan
@@ -62,12 +65,3 @@ Built with ❤️ by LASTTTERO Team.
 
 
 ---
-
-### Tips Tambahan agar README kamu lebih menarik di GitHub:
-
-1.  **Tambahkan Screenshot:** Jangan lupa masukkan folder `screenshots` di repo kamu dan tampilkan gambarnya di README. Orang lebih suka melihat visual sebelum melihat kode.
-    *   Contoh: `![Preview Website](./screenshots/preview.png)`
-2.  **Gunakan GitHub Pages:** Karena website ini hanya menggunakan HTML/JS statis, kamu bisa mengaktifkan **GitHub Pages** di menu *Settings* repositori. Setelah aktif, tambahkan link websitenya di bagian "About" di sebelah kanan halaman GitHub kamu.
-3.  **License:** Jika ingin orang lain boleh memakai kodenya, tambahkan file `LICENSE` (biasanya MIT License).
-
-Apakah ada bagian dari fitur atau tim yang ingin kamu tambahkan lagi?
