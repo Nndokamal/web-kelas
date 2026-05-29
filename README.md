@@ -1,21 +1,34 @@
-# Web Kelas
-Web Kelas adalah platform yang bertujuan untuk menyediakan informasi tentang kelas kami. 
+# LASTTTERO - XII TKJ 2 Official Website 🚀
 
-Teknologi yang digunakan diantaranya: 
-- React JS: Membangun antarmuka pengguna yang responsif dan interaktif.
-- MUI: MUI (Material-UI) digunakan untuk mendesain antarmuka dengan komponen Material Design yang indah.
-- Tailwind CSS: Memastikan tampilan dan gaya yang modern dan fleksibel.
-- Slick JS: Untuk tampilan galeri yang halus dan menarik.
-- Firebase: Menyediakan backend yang aman dan efisien untuk pengelolaan data.
-- AOS: Animasi yang menarik untuk meningkatkan tampilan dan nuansa situs.
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Alpine.js](https://img.shields.io/badge/Alpine.js-8BC0D0?style=for-the-badge&logo=alpine.js&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 
-Apa yang dapat Anda temukan di web ini:
-- Gallery: Menampilkan gambar-gambar menarik yang terkait dengan kelas kami.
+Website profil resmi kelas **XII TKJ 2 (LASTTTERO)**. Platform ini dirancang sebagai buku kenangan digital, pusat informasi struktur kelas, dan galeri pencapaian siswa dengan tema *Futuristic Dark Mode*.
 
-Project ini di buat oleh :
-- Farras
-- Nando
-- Rifki
-- inspirasi desain : ?
+## 🌟 Fitur Utama
 
-Kunjungi situs web kami di https:? untuk mendapatkan informasi lebih lanjut. Kami sangat menghargai apabila Anda ingin menggunakan proyek ini, harap sertakan kredit kami dalam penggunaan Anda. Terima kasih! 🙏
+- **Scroll Spy Navigation**: Navigasi responsif yang mendeteksi posisi scroll pengguna.
+- **Dynamic Stats**: Menampilkan data statistik siswa (Laki-laki/Perempuan) secara visual.
+- **Social Media Integration**: Card interaktif yang terhubung ke Instagram, TikTok, dan Spotify kelas.
+- **Class Structure Map**: Visualisasi hierarki organisasi kelas dengan efek *glow lines*.
+- **Pagination System**: Menampilkan 36+ anggota kelas dan puluhan galeri foto tanpa memperlambat *loading* halaman.
+- **Member Detail Modal**: Pop-up informasi detail siswa saat kartu nama diklik.
+- **Responsive Design**: Optimal untuk tampilan mobile, tablet, maupun desktop.
+
+## 🛠️ Teknologi yang Digunakan
+
+- **Core**: HTML5
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/) (via CDN)
+- **Logic & Interactivity**: [Alpine.js](https://alpinejs.dev/)
+- **Icons**: [Font Awesome 6](https://fontawesome.com/)
+- **Animation**: Tailwind Custom Keyframes
+
+## 📂 Struktur Proyek
+
+```text
+├── index.html          # File utama website
+├── background/         # Aset gambar latar belakang
+├── students/           # Foto profil anggota kelas
+├── galeri/             # Dokumentasi kegiatan
+└── prestasi/           # Foto piala dan piagam
