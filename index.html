@@ -380,10 +380,10 @@
                                 hover:scale-105 transition text-center">
                 
                         <!-- FOTO -->
-                        <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 
                                     mx-auto mb-2 sm:mb-3 md:mb-4 
                                     rounded-full overflow-hidden border-2 md:border-4 border-white/10">
-                            <img :src="item.foto" class="w-full h-full object-cover">
+                            <img :src="item.foto" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
                         </div>
                     
                         <!-- NAMA -->
@@ -649,52 +649,42 @@
             </div>
 
             <!-- Column 4: Created By -->
-            <!-- Column 4: Created By -->
-<div>
-    <h3 class="font-bold text-xl mb-8 border-b-2 border-accentBlue/40 pb-2 w-fit uppercase tracking-wider">Created By</h3>
-    <div class="space-y-6">
-        <!-- Developer 1 -->
-        <div class="flex items-center space-x-4 group">
-            <a href="https://instagram.com/mfrzn0_0" target="_blank" 
-               class="w-12 h-12 bg-blue-900/20 border border-blue-500/30 text-accentBlue flex items-center justify-center rounded-2xl font-bold hover:bg-accentBlue hover:text-white hover:shadow-[0_0_20px_rgba(59,130,246,0.8)] transition-all duration-300">
-               F
-            </a>
             <div>
-                <p class="text-sm font-bold">Muhammad Farras Razan</p>
-                <p class="text-[10px] text-gray-600 font-bold uppercase tracking-widest">Lead Developer</p>
+                <h3 class="font-bold text-xl mb-8 border-b-2 border-accentBlue/40 pb-2 w-fit uppercase tracking-wider">Created By</h3>
+                <div class="space-y-6">
+                    <template x-for="creator in createdByList" :key="creator.name">
+                        <div class="flex items-center space-x-4 group cursor-pointer" @click="selectedCreator = creator">
+                            <a :href="creator.link" target="_blank" 
+                               class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-900/20 border border-blue-500/30 flex items-center justify-center rounded-full overflow-hidden hover:shadow-[0_0_20px_rgba(59,130,246,0.8)] transition-all duration-300">
+                               <img :src="creator.image" alt="" class="w-full h-full object-cover">
+                            </a>
+                            <div>
+                                <p class="text-sm font-bold" x-text="creator.name"></p>
+                                <p class="text-[10px] text-gray-600 font-bold uppercase tracking-widest" x-text="creator.role"></p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
             </div>
-        </div>
-
-        <!-- Developer 2 -->
-        <div class="flex items-center space-x-4 group">
-            <a href="https://instagram.com/_rifkii.f" target="_blank" 
-               class="w-12 h-12 bg-blue-900/20 border border-blue-500/30 text-accentBlue flex items-center justify-center rounded-2xl font-bold hover:bg-accentBlue hover:text-white hover:shadow-[0_0_20px_rgba(59,130,246,0.8)] transition-all duration-300">
-               R
-            </a>
-            <div>
-                <p class="text-sm font-bold">Muhammad Rifki Fahrizal</p>
-                <p class="text-[10px] text-gray-600 font-bold uppercase tracking-widest">UI/UX Designer</p>
-            </div>
-        </div>
-
-        <!-- Developer 3 -->
-        <div class="flex items-center space-x-4 group">
-            <a href="https://instagram.com/nndofadlikal" target="_blank" 
-               class="w-12 h-12 bg-blue-900/20 border border-blue-500/30 text-accentBlue flex items-center justify-center rounded-2xl font-bold hover:bg-accentBlue hover:text-white hover:shadow-[0_0_20px_rgba(59,130,246,0.8)] transition-all duration-300">
-               N
-            </a>
-            <div>
-                <p class="text-sm font-bold">Nando Fadlikal Kamal</p>
-                <p class="text-[10px] text-gray-600 font-bold uppercase tracking-widest">Lead Developer</p>
-            </div>
-        </div>
-    </div>
-</div>
 
         <div class="text-center mt-24 pt-12 border-t border-white/5 text-[10px] text-gray-600 font-bold uppercase tracking-[0.4em]">
             © 2026 <span class="brand-glow">LASTTTERO OFFICIAL</span> . BUILT WITH <span class="text-rose-500">❤️</span> FOR XII TKJ 2
         </div>
     </footer>
+    <div x-show="selectedCreator"
+         x-transition
+         x-cloak
+         class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+         @click="selectedCreator = null">
+        <div class="bg-slate-900 p-8 rounded-3xl text-center relative w-full max-w-2xl" @click.stop>
+            <button @click="selectedCreator = null" class="absolute top-4 right-4 text-white text-2xl">×</button>
+            <div class="w-52 h-52 sm:w-64 sm:h-64 mx-auto mb-6 rounded-full overflow-hidden border-4 border-white/10 shadow-[0_0_30px_rgba(59,130,246,0.5)]">
+                <img :src="selectedCreator.image" class="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-110">
+            </div>
+            <h3 class="text-3xl font-bold text-white mb-2" x-text="selectedCreator.name"></h3>
+            <p class="text-accentBlue mb-4 text-lg" x-text="selectedCreator.role"></p>
+        </div>
+    </div>
 
     <!-- our brain are shrinking -->
     <!-- ALPINE JS DATA -->
@@ -705,6 +695,7 @@
             // TAMBAHAN KODE TERBARU UNTUK SCROLL SPY
             // ==========================================
             selected: null,
+            selectedCreator: null,
             activeSection: 'home',
             updateActiveSection() {
                 const sections = ['home', 'tentang', 'media', 'struktur', 'anggota', 'gallery', 'prestasi'];
@@ -743,6 +734,12 @@
                     tiktokCardBg: "background/BG4.png"
                 }
             },
+
+            createdByList: [
+                { name: "Muhammad Farras Razan", role: "Lead Developer", initial: "F", image: "students/IMG_5167.JPG", link: "https://instagram.com/zanzazan0_0" },
+                { name: "Muhammad Rifki Fahrizal", role: "UI/UX Designer", initial: "R", image: "students/IMG_5195.JPG", link: "https://instagram.com/_rifkii.f" },
+                { name: "Nando Fadlikal Kamal", role: "Lead Developer", initial: "N", image: "students/IMG_5201.JPG", link: "https://instagram.com/nndofadlikal" }
+            ],
 
             // 4. DATA ANGGOTA (36 Slot)
              dataAnggota: [
