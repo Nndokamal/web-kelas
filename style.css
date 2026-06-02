@@ -489,9 +489,9 @@
     font-size: 0.95rem;
   }
 
-  /* ANGGOTA FIX (ini penting banget) */
+  /* ANGGOTA FIX */
   .anggota-header {
-    margin-bottom: 3rem; /* tadinya 10rem, kegedean */
+    margin-bottom: 3rem;
   }
 
   .member-card {
@@ -502,7 +502,7 @@
     font-size: 0.75rem;
   }
 
-  /* GRID BIAR GA KESEMPITAN */
+  /* GRID */
   .anggota-grid {
     gap: 0.7rem;
   }
@@ -525,7 +525,7 @@
     font-size: 0.8rem;
   }
 
-  /* MODAL BIAR RESPONSIVE */
+  /* MODAL RESPONSIVE */
   .modal-content {
     padding: 2rem 1.5rem;
   }
