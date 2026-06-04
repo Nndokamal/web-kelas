@@ -630,7 +630,7 @@
 
             <!-- Column 2: Quick Link -->
             <div>
-                <h3 class="font-bold text-xl mb-8 border-b-2 border-accentBlue/40 pb-2 w-fit uppercase tracking-wider">Quick Link</h3>
+                <div class="inline-block pb-8"><h3 class="font-bold text-xl uppercase tracking-wider mb-2">Quick Link</h3><div class="h-1 bg-accentBlue rounded-full"></div></div>
                 <ul class="text-gray-500 space-y-4 text-sm font-semibold italic">
                     <li><a href="#home" class="hover:text-white transition">Home Page</a></li>
                     <li><a href="#tentang" class="hover:text-white transition">About XII TKJ 2</a></li>
@@ -644,13 +644,13 @@
 
             <!-- Column 3: Address -->
             <div>
-                <h3 class="font-bold text-xl mb-8 border-b-2 border-accentBlue/40 pb-2 w-fit uppercase tracking-wider">Address</h3>
+                <div class="inline-block pb-8"><h3 class="font-bold text-xl uppercase tracking-wider mb-2">Address</h3><div class="h-1 bg-accentBlue rounded-full"></div></div>
                 <p class="text-gray-500 text-sm leading-relaxed font-semibold italic" x-text="config.alamatFull"></p>
             </div>
 
             <!-- Column 4: Created By -->
             <div>
-                <h3 class="font-bold text-xl mb-8 border-b-2 border-accentBlue/40 pb-2 w-fit uppercase tracking-wider">Created By</h3>
+                <div class="inline-block pb-8"><h3 class="font-bold text-xl uppercase tracking-wider mb-2">Created By</h3><div class="h-1 bg-accentBlue rounded-full"></div></div>
                 <div class="space-y-6">
                     <template x-for="creator in createdByList" :key="creator.name">
                         <div class="flex items-center space-x-4 group cursor-pointer" @click="selectedCreator = creator">
@@ -660,7 +660,7 @@
                             </a>
                             <div>
                                 <p class="text-sm font-bold" x-text="creator.name"></p>
-                                <p class="text-[10px] text-gray-600 font-bold uppercase tracking-widest" x-text="creator.role"></p>
+                                <p class="text-[10px] text-gray-600 font-bold uppercase tracking-widest  text-blue-500" x-text="creator.role"></p>
                             </div>
                         </div>
                     </template>
