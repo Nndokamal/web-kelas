@@ -37,13 +37,39 @@ Website profil resmi kelas **XII TKJ 2 (LASTTTERO)**. Platform ini dirancang seb
 └── prestasi/           # Foto piala dan piagam
 ```
 
-## 🚀 Cara Menjalankan
+## 🚀 Cara Menjalankan & Deploy via Vercel
 
-1.  Clone Repositori
-    git clone https://github.com/username-kamu/lastttero-web.git
-2.  Buka File Cukup buka file index.html di browser pilihan Anda (Chrome, Edge,
-    Firefox). Tidak diperlukan server lokal atau instalasi tambahan karena
-    menggunakan CDN.
+## Cara Menjalankan & Deploy via Vercel
+
+Berikut adalah rangkuman singkat cara *deploy* website ke Vercel hingga online:
+
+### 📌 Cara 1: Lewat GitHub (Otomatis & Direkomendasikan)
+
+1. **Upload ke GitHub:** Buka [github.com](https://github.com/), buat repositori baru, lalu *drag & drop* seluruh folder proyek Anda ke sana. Klik **Commit changes**.
+2. **Hubungkan ke Vercel:** Buka [vercel.com](https://vercel.com/), login dengan akun GitHub Anda.
+3. **Import & Deploy:** Klik **Add New...** > **Project**. Pilih repositori website Anda, klik **Import**, lalu langsung klik **Deploy**.
+4. **Selesai:** Tunggu beberapa detik, Vercel akan langsung memberikan link website resmi Anda (misal: `nama-proyek.vercel.app`). Klik link tersebut untuk masuk ke website.
+
+---
+
+### 📌 Cara 2: Lewat CMD/Terminal (Tanpa GitHub)
+
+1. **Persiapan:** Pastikan komputer sudah terinstal [Node.js](https://nodejs.org/). Buka CMD, lalu instal Vercel secara global dengan perintah:
+```bash
+npm install -g vercel
+
+```
+
+
+2. **Buka Folder:** Masuk ke folder proyek website Anda di CMD menggunakan perintah `cd`. Contoh:
+```bash
+cd lokasi/folder/website/kamu
+
+```
+
+
+3. **Proses Deploy:** Ketik perintah `vercel` lalu tekan **Enter**. Jawab pertanyaan di layar dengan menekan **Y** atau langsung tekan **Enter** saja untuk opsi bawaan.
+4. **Selesai:** Setelah proses unggah selesai, CMD akan menampilkan link website Anda di bagian teks **`Production:`**. Salin link tersebut dan buka di browser Anda.
 
 ## 👨‍💻 Tim Pengembang
 
